@@ -66,7 +66,8 @@ PKG_SRC := $(SRC_DIR)/pkg/tpu_pkg.vhd
 
 COMPUTE_SRC := \
     $(SRC_DIR)/compute/tpu_mac.vhd \
-    $(SRC_DIR)/compute/tpu_pe.vhd
+    $(SRC_DIR)/compute/tpu_pe.vhd \
+    $(SRC_DIR)/compute/tpu_compute_array.vhd
 
 MEMORY_SRC :=  $(SRC_DIR)/memory/tpu_matrix_memory.vhd
 
