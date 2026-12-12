@@ -94,7 +94,8 @@ TESTBENCHES := \
     tb_tpu_pe \
     tb_tpu_compute_array \
     tb_tpu_memory_bank \
-    tb_tpu_controller
+    tb_tpu_controller \
+	tb_TPU_top
 
 tb_tpu_mac_SRC := $(TB_DIR)/vhdl/tb_tpu_mac.vhd
 tb_tpu_mac_PASS := ALL TPU MAC TESTS PASSED
@@ -113,6 +114,9 @@ tb_tpu_memory_bank_PASS := ALL TPU MEMORY BANK TESTS PASSED
 
 tb_tpu_controller_SRC := $(TB_DIR)/vhdl/tb_tpu_controller.vhd
 tb_tpu_controller_PASS := ALL TPU CONTROLLER TESTS PASSED
+
+tb_TPU_top_SRC := $(TB_DIR)/vhdl/tb_TPU_top.vhd
+tb_TPU_top_PASS := ALL TPU TOP TESTS PASSED
 
 TB_SRC  = $($(TB)_SRC)
 TB_PASS = $($(TB)_PASS)
@@ -138,7 +142,7 @@ endif
 .PHONY: help
 .PHONY: check check-gtkwave validate
 .PHONY: analyze elaborate sim
-.PHONY: test test-mac test-memory test-pe test-array test-bank test-controller 
+.PHONY: test test-mac test-memory test-pe test-array test-bank test-controller test-top
 .PHONY: wave list
 .PHONY: clean
 
@@ -166,6 +170,7 @@ help:
 	@echo "  make test-array      Run compute array unit tests"
 	@echo "  make test-bank       Run memory bank unit tests"
 	@echo "  make test-controller Run controller integration tests"
+	@echo "  make test-top        Run TPU end-to-end tests"
 	@echo "  make wave            Simulate and open GTKWave"
 	@echo "  make list            List available testbenches"
 	@echo "  make clean           Remove simulation artifacts"
@@ -305,6 +310,9 @@ test-bank:
 
 test-controller:
 	@$(MAKE) --no-print-directory sim TB=tb_tpu_controller
+
+test-top:
+	@$(MAKE) --no-print-directory sim TB=tb_TPU_top
 
 # ==============================================================================
 # Waveform visualization
