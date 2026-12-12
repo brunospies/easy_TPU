@@ -249,6 +249,9 @@ help:
 	@echo "  make benchmark          Run RTL latency benchmarks"
 	@echo "  make benchmark-collect  Consolidate all experimental results"
 	@echo ""
+	@echo "  make vivado-archive        Create project archive"
+	@echo "  make vivado-archive-force  Overwrite project archive"
+	@echo ""
 	@echo "Configuration variables:"
 	@echo ""
 	@echo "  TB=$(TB)"
@@ -541,6 +544,30 @@ vivado-impl-sweep-force: check-vivado
 		VIVADO="$(VIVADO)" \
 		VIVADO_JOBS="$(VIVADO_JOBS)" \
 		bash "$(VIVADO_SCRIPT_DIR)/run_implementations.sh" --force
+
+################################################################################
+# Vivado project archive
+################################################################################
+
+.PHONY: vivado-archive
+.PHONY: vivado-archive-force
+
+vivado-archive: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Creating Vivado project archive..."
+	@"$(VIVADO)" -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/archive.log" \
+		-journal "$(VIVADO_LOG_DIR)/archive.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/archive_project.tcl"
+
+vivado-archive-force: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Recreating Vivado project archive..."
+	@"$(VIVADO)" -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/archive.log" \
+		-journal "$(VIVADO_LOG_DIR)/archive.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/archive_project.tcl" \
+		-tclargs --force
 
 ################################################################################
 # Architecture benchmarks

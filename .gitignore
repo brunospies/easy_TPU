@@ -34,3 +34,6 @@ __pycache__/
 .vscode/
 .idea/
 
+# Generated delivery files
+/delivery/
+
