@@ -2,7 +2,7 @@
 -- Project     : easy_TPU
 -- File        : tpu_pkg.vhd
 -- Author      : Bruno Spies
--- Created     : 2026-12-12
+-- Created     : 2026-12-10
 --
 -- Description :
 --   Common configuration parameters, type definitions and utility
@@ -39,6 +39,7 @@ package tpu_pkg is
 
     constant DEFAULT_DSP_COUNT   : positive := 4;
     constant DEFAULT_PARALLELISM : positive := 2;
+    constant DEFAULT_MEM_STYLE   : string   := "auto";
 
     ----------------------------------------------------------------
     -- Utility functions

@@ -62,13 +62,11 @@ SIM_FLAGS  ?= --assert-level=failure
 #   6. Top-level entity
 # ==============================================================================
 
-PKG_SRC := \
-    $(SRC_DIR)/pkg/tpu_pkg.vhd
+PKG_SRC := $(SRC_DIR)/pkg/tpu_pkg.vhd
 
-COMPUTE_SRC := \
-    $(SRC_DIR)/compute/tpu_mac.vhd
+COMPUTE_SRC := $(SRC_DIR)/compute/tpu_mac.vhd
 
-MEMORY_SRC :=
+MEMORY_SRC :=  $(SRC_DIR)/memory/tpu_matrix_memory.vhd
 
 CONTROL_SRC :=
 
