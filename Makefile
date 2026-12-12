@@ -84,10 +84,14 @@ RTL_SRC := \
 # ==============================================================================
 
 TESTBENCHES := \
-    tb_tpu_mac
+    tb_tpu_mac \
+    tb_tpu_matrix_memory
 
 tb_tpu_mac_SRC := $(TB_DIR)/vhdl/tb_tpu_mac.vhd
 tb_tpu_mac_PASS := ALL TPU MAC TESTS PASSED
+
+tb_tpu_matrix_memory_SRC := $(TB_DIR)/vhdl/tb_tpu_matrix_memory.vhd
+tb_tpu_matrix_memory_PASS := ALL TPU MEMORY TESTS PASSED
 
 TB_SRC  = $($(TB)_SRC)
 TB_PASS = $($(TB)_PASS)
@@ -113,7 +117,7 @@ endif
 .PHONY: help
 .PHONY: check check-gtkwave validate
 .PHONY: analyze elaborate sim
-.PHONY: test test-mac wave list
+.PHONY: test test-mac test-memory wave list
 .PHONY: clean
 
 # ==============================================================================
@@ -135,6 +139,7 @@ help:
 	@echo "  make sim        Run selected testbench"
 	@echo "  make test       Run all registered testbenches"
 	@echo "  make test-mac   Run MAC unit tests"
+	@echo "  make test-memory Run memory unit tests"
 	@echo "  make wave       Simulate and open GTKWave"
 	@echo "  make list       List available testbenches"
 	@echo "  make clean      Remove simulation artifacts"
@@ -259,6 +264,9 @@ test:
 
 test-mac:
 	@$(MAKE) --no-print-directory sim TB=tb_tpu_mac
+
+test-memory:
+	@$(MAKE) --no-print-directory sim TB=tb_tpu_matrix_memory
 
 # ==============================================================================
 # Waveform visualization
