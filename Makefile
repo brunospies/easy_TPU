@@ -64,7 +64,9 @@ SIM_FLAGS  ?= --assert-level=failure
 
 PKG_SRC := $(SRC_DIR)/pkg/tpu_pkg.vhd
 
-COMPUTE_SRC := $(SRC_DIR)/compute/tpu_mac.vhd
+COMPUTE_SRC := \
+    $(SRC_DIR)/compute/tpu_mac.vhd \
+    $(SRC_DIR)/compute/tpu_pe.vhd
 
 MEMORY_SRC :=  $(SRC_DIR)/memory/tpu_matrix_memory.vhd
 
