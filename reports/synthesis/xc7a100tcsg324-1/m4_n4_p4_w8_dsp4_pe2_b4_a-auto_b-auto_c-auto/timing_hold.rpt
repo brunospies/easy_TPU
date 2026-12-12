@@ -1,0 +1,507 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 12 21:23:07 2026
+| Host         : bruno-Vivobook-Go-E1504FA-E1504FA running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_timing -delay_type min -max_paths 10 -file /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/reports/synthesis/xc7a100tcsg324-1/m4_n4_p4_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto/timing_hold.rpt
+| Design       : TPU_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.140ns  (arrival time - required time)
+  Source:                 controller_inst/cycle_count_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/cycle_count_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.384ns  (logic 0.245ns (63.855%)  route 0.139ns (36.145%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/cycle_count_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 f  controller_inst/cycle_count_reg_reg[0]/Q
+                         net (fo=3, unplaced)         0.139     0.964    controller_inst/Q[0]
+                         LUT6 (Prop_lut6_I5_O)        0.098     1.062 r  controller_inst/cycle_count_reg[0]_i_1/O
+                         net (fo=1, unplaced)         0.000     1.062    controller_inst/cycle_count_reg[0]
+                         FDRE                                         r  controller_inst/cycle_count_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/cycle_count_reg_reg[0]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/cycle_count_reg_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.062    
+  -------------------------------------------------------------------
+                         slack                                  0.140    
+
+Slack (MET) :             0.155ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[0][1]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.399ns  (logic 0.245ns (61.426%)  route 0.154ns (38.574%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 r  controller_inst/pending_reg_reg[0]/Q
+                         net (fo=16, unplaced)        0.154     0.979    controller_inst/scheduler_proc.selected_mask
+                         LUT2 (Prop_lut2_I1_O)        0.098     1.077 r  controller_inst/b_bank_map_reg[0][1]_i_2/O
+                         net (fo=1, unplaced)         0.000     1.077    controller_inst/scheduler_proc.b_routes[0]_3[1]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[0][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[0][1]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[0][1]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.077    
+  -------------------------------------------------------------------
+                         slack                                  0.155    
+
+Slack (MET) :             0.155ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[2][1]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.399ns  (logic 0.248ns (62.105%)  route 0.151ns (37.895%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 r  controller_inst/pending_reg_reg[2]/Q
+                         net (fo=12, unplaced)        0.151     0.977    controller_inst/pending_reg_reg_n_0_[2]
+                         LUT3 (Prop_lut3_I2_O)        0.101     1.078 r  controller_inst/b_bank_map_reg[2][1]_i_1/O
+                         net (fo=1, unplaced)         0.000     1.078    controller_inst/scheduler_proc.b_routes[2]_4[1]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[2][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[2][1]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[2][1]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.078    
+  -------------------------------------------------------------------
+                         slack                                  0.155    
+
+Slack (MET) :             0.155ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[3][1]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.399ns  (logic 0.248ns (62.105%)  route 0.151ns (37.895%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 r  controller_inst/pending_reg_reg[3]/Q
+                         net (fo=12, unplaced)        0.151     0.977    controller_inst/pending_reg_reg_n_0_[3]
+                         LUT3 (Prop_lut3_I2_O)        0.101     1.078 r  controller_inst/b_bank_map_reg[3][1]_i_1/O
+                         net (fo=1, unplaced)         0.000     1.078    controller_inst/scheduler_proc.b_routes[3]_5[1]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[3][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[3][1]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[3][1]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.078    
+  -------------------------------------------------------------------
+                         slack                                  0.155    
+
+Slack (MET) :             0.156ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[1][1]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.400ns  (logic 0.245ns (61.296%)  route 0.155ns (38.704%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 r  controller_inst/pending_reg_reg[1]/Q
+                         net (fo=17, unplaced)        0.155     0.980    controller_inst/p_2_in
+                         LUT2 (Prop_lut2_I1_O)        0.098     1.078 r  controller_inst/b_bank_map_reg[1][1]_i_1/O
+                         net (fo=1, unplaced)         0.000     1.078    controller_inst/scheduler_proc.b_routes[1]_6[1]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[1][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[1][1]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[1][1]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.078    
+  -------------------------------------------------------------------
+                         slack                                  0.156    
+
+Slack (MET) :             0.158ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/selected_reg_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.402ns  (logic 0.248ns (61.714%)  route 0.154ns (38.286%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 f  controller_inst/pending_reg_reg[0]/Q
+                         net (fo=16, unplaced)        0.154     0.979    controller_inst/scheduler_proc.selected_mask
+                         LUT4 (Prop_lut4_I3_O)        0.101     1.080 r  controller_inst/selected_reg[2]_i_1/O
+                         net (fo=1, unplaced)         0.000     1.080    controller_inst/selected_reg[2]
+                         FDRE                                         r  controller_inst/selected_reg_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/selected_reg_reg[2]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/selected_reg_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.080    
+  -------------------------------------------------------------------
+                         slack                                  0.158    
+
+Slack (MET) :             0.159ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[3][0]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.403ns  (logic 0.248ns (61.585%)  route 0.155ns (38.415%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 f  controller_inst/pending_reg_reg[1]/Q
+                         net (fo=17, unplaced)        0.155     0.980    controller_inst/p_2_in
+                         LUT5 (Prop_lut5_I4_O)        0.101     1.081 r  controller_inst/selected_reg[3]_i_2/O
+                         net (fo=2, unplaced)         0.000     1.081    controller_inst/selected_reg[3]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[3][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[3][0]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[3][0]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.081    
+  -------------------------------------------------------------------
+                         slack                                  0.159    
+
+Slack (MET) :             0.159ns  (arrival time - required time)
+  Source:                 controller_inst/pending_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/selected_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.403ns  (logic 0.248ns (61.585%)  route 0.155ns (38.415%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/pending_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 f  controller_inst/pending_reg_reg[1]/Q
+                         net (fo=17, unplaced)        0.155     0.980    controller_inst/p_2_in
+                         LUT5 (Prop_lut5_I4_O)        0.101     1.081 r  controller_inst/selected_reg[3]_i_2/O
+                         net (fo=2, unplaced)         0.000     1.081    controller_inst/selected_reg[3]
+                         FDRE                                         r  controller_inst/selected_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/selected_reg_reg[3]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/selected_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.081    
+  -------------------------------------------------------------------
+                         slack                                  0.159    
+
+Slack (MET) :             0.175ns  (arrival time - required time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/b_bank_map_reg_reg[1][0]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.419ns  (logic 0.245ns (58.519%)  route 0.174ns (41.481%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 f  controller_inst/FSM_sequential_state_reg_reg[2]/Q
+                         net (fo=105, unplaced)       0.174     0.999    controller_inst/state_reg[2]
+                         LUT4 (Prop_lut4_I3_O)        0.098     1.097 r  controller_inst/selected_reg[1]_i_1/O
+                         net (fo=2, unplaced)         0.000     1.097    controller_inst/selected_reg[1]
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[1][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/b_bank_map_reg_reg[1][0]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/b_bank_map_reg_reg[1][0]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.097    
+  -------------------------------------------------------------------
+                         slack                                  0.175    
+
+Slack (MET) :             0.175ns  (arrival time - required time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            controller_inst/batch_base_reg_reg[-1111111111]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.419ns  (logic 0.245ns (58.519%)  route 0.174ns (41.481%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.033ns
+    Source Clock Delay      (SCD):    0.679ns
+    Clock Pessimism Removal (CPR):    0.210ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.200     0.200 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.338     0.539    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.026     0.565 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.114     0.679    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.147     0.826 r  controller_inst/FSM_sequential_state_reg_reg[2]/Q
+                         net (fo=105, unplaced)       0.174     0.999    controller_inst/state_reg[2]
+                         LUT4 (Prop_lut4_I3_O)        0.098     1.097 r  controller_inst/batch_base_reg[2]_i_1/O
+                         net (fo=2, unplaced)         0.000     1.097    controller_inst/batch_base_reg[2]_i_1_n_0
+                         FDRE                                         r  controller_inst/batch_base_reg_reg[-1111111111]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+                         IBUF (Prop_ibuf_I_O)         0.389     0.389 r  clk_i_IBUF_inst/O
+                         net (fo=1, unplaced)         0.356     0.745    clk_i_IBUF
+                         BUFG (Prop_bufg_I_O)         0.029     0.774 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=264, unplaced)       0.259     1.033    controller_inst/clk_i_IBUF_BUFG
+                         FDRE                                         r  controller_inst/batch_base_reg_reg[-1111111111]/C
+                         clock pessimism             -0.210     0.824    
+                         FDRE (Hold_fdre_C_D)         0.099     0.923    controller_inst/batch_base_reg_reg[-1111111111]
+  -------------------------------------------------------------------
+                         required time                         -0.923    
+                         arrival time                           1.097    
+  -------------------------------------------------------------------
+                         slack                                  0.175    
+
+
+
+

@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 12 21:51:57 2026
+| Host         : bruno-Vivobook-Go-E1504FA-E1504FA running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/reports/implementation/xc7a100tcsg324-1/m4_n4_p4_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto/utilization_hierarchical.rpt
+| Design       : TPU_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|      Instance     |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| TPU_top           |          (top) |        305 |        245 |      60 |    0 | 140 |      0 |      0 |          4 |
+|   (TPU_top)       |          (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   controller_inst | tpu_controller |        177 |        177 |       0 |    0 |  58 |      0 |      0 |          0 |
++-------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

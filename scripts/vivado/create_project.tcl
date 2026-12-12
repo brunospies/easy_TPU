@@ -3,7 +3,7 @@
 # Project     : easy_TPU
 # File        : create_project.tcl
 # Author      : Bruno Spies
-# Created     : 2026-12-12
+# Created     : 2026-12-11
 #
 # Description :
 #   Creates and configures the Vivado project for easy_TPU.

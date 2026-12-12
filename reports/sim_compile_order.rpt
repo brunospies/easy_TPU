@@ -1,0 +1,20 @@
+Source compile order for 'simulation' with fileset 'sim_1' in source management mode 'All' and simulation language 'Mixed':
+Index  File Name              Used_In      File_Type  Library         Ngc Wrapper  Full Path Name
+-----  ---------------------  -----------  ---------  --------------  -----------  ------------------------------------------------------------------------------------------------
+1      tpu_pkg.vhd            Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/pkg/tpu_pkg.vhd
+2      tpu_controller.vhd     Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/control/tpu_controller.vhd
+3      tpu_matrix_memory.vhd  Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/memory/tpu_matrix_memory.vhd
+4      tpu_memory_bank.vhd    Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/memory/tpu_memory_bank.vhd
+5      tpu_mac.vhd            Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/compute/tpu_mac.vhd
+6      tpu_pe.vhd             Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/compute/tpu_pe.vhd
+7      tpu_compute_array.vhd  Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/compute/tpu_compute_array.vhd
+8      TPU_top.vhd            Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/src/TPU_top.vhd
+9      tb_TPU_top.vhd         Synth & Sim  VHDL2008   xil_defaultlib  No           /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/tb/vhdl/tb_TPU_top.vhd
+
+
+Missing instances for 'simulation' with fileset 'sim_1':
+Index  Instance Path  File Path  Line
+-----  -------------  ---------  ----
+< empty >
+
+

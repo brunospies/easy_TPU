@@ -1,0 +1,13 @@
+id,configuration,status,elapsed_seconds
+S01,m4_n4_p4_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,SKIPPED,0
+S02,m8_n8_p8_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,PASSED,69
+S03,m16_n16_p16_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,PASSED,68
+S04,m16_n16_p16_w8_dsp1_pe1_b4_a-auto_b-auto_c-auto,PASSED,63
+S05,m16_n16_p16_w8_dsp8_pe2_b4_a-auto_b-auto_c-auto,PASSED,64
+S06,m16_n16_p16_w8_dsp10_pe2_b4_a-auto_b-auto_c-auto,PASSED,97
+S07,m16_n16_p16_w8_dsp4_pe1_b4_a-auto_b-auto_c-auto,PASSED,62
+S08,m16_n16_p16_w8_dsp4_pe4_b4_a-auto_b-auto_c-auto,PASSED,63
+S09,m16_n16_p16_w8_dsp4_pe2_b8_a-auto_b-auto_c-auto,PASSED,66
+S10,m16_n16_p16_w8_dsp4_pe2_b4_a-block_b-block_c-block,PASSED,62
+S11,m16_n16_p16_w8_dsp4_pe2_b4_a-distributed_b-distributed_c-distributed,PASSED,62
+S12,m16_n16_p16_w8_dsp4_pe2_b4_a-registers_b-registers_c-registers,PASSED,94

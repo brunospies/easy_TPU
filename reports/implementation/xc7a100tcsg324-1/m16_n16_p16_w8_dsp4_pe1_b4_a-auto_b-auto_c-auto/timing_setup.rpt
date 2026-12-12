@@ -1,0 +1,577 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 12 22:00:38 2026
+| Host         : bruno-Vivobook-Go-E1504FA-E1504FA running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_timing -delay_type max -max_paths 10 -file /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/reports/implementation/xc7a100tcsg324-1/m16_n16_p16_w8_dsp4_pe1_b4_a-auto_b-auto_c-auto/timing_setup.rpt
+| Design       : TPU_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.650ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[4]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.571ns  (logic 0.580ns (12.689%)  route 3.991ns (87.311%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         3.174     8.413    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X12Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.537 r  controller_inst/acc_reg_reg_i_13__1/O
+                         net (fo=1, routed)           0.817     9.354    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[4]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[4])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.354    
+  -------------------------------------------------------------------
+                         slack                                  1.650    
+
+Slack (MET) :             1.948ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[17]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.273ns  (logic 0.580ns (13.573%)  route 3.693ns (86.427%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.929     9.057    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[17])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.057    
+  -------------------------------------------------------------------
+                         slack                                  1.948    
+
+Slack (MET) :             1.948ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[18]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.273ns  (logic 0.580ns (13.573%)  route 3.693ns (86.427%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.929     9.057    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[18])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.057    
+  -------------------------------------------------------------------
+                         slack                                  1.948    
+
+Slack (MET) :             1.948ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[19]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.273ns  (logic 0.580ns (13.573%)  route 3.693ns (86.427%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.929     9.057    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[19])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.057    
+  -------------------------------------------------------------------
+                         slack                                  1.948    
+
+Slack (MET) :             1.950ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[14]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.272ns  (logic 0.580ns (13.578%)  route 3.692ns (86.422%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.928     9.055    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[14])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.055    
+  -------------------------------------------------------------------
+                         slack                                  1.950    
+
+Slack (MET) :             1.950ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[15]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.272ns  (logic 0.580ns (13.578%)  route 3.692ns (86.422%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.928     9.055    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[15])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.055    
+  -------------------------------------------------------------------
+                         slack                                  1.950    
+
+Slack (MET) :             1.956ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[16]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.265ns  (logic 0.580ns (13.600%)  route 3.685ns (86.400%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.440ns = ( 14.440 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.764     8.003    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X10Y65         LUT6 (Prop_lut6_I4_O)        0.124     8.127 r  controller_inst/acc_reg_reg_i_10__1/O
+                         net (fo=23, routed)          0.921     9.048    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/compute_a[7]
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/A[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.607    14.440    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y27          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.762    
+                         clock uncertainty           -0.035    14.727    
+    DSP48_X0Y27          DSP48E1 (Setup_dsp48e1_CLK_A[16])
+                                                     -3.722    11.005    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[2].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.005    
+                         arrival time                          -9.048    
+  -------------------------------------------------------------------
+                         slack                                  1.956    
+
+Slack (MET) :             1.963ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/A[24]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.263ns  (logic 0.580ns (13.606%)  route 3.683ns (86.394%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.445ns = ( 14.445 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.588     7.827    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X11Y64         LUT6 (Prop_lut6_I4_O)        0.124     7.951 r  controller_inst/acc_reg_reg_i_10__0/O
+                         net (fo=23, routed)          1.095     9.046    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/compute_a[7]
+    DSP48_X0Y25          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/A[24]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.612    14.445    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y25          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.767    
+                         clock uncertainty           -0.035    14.732    
+    DSP48_X0Y25          DSP48E1 (Setup_dsp48e1_CLK_A[24])
+                                                     -3.722    11.010    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.010    
+                         arrival time                          -9.046    
+  -------------------------------------------------------------------
+                         slack                                  1.963    
+
+Slack (MET) :             1.963ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/A[25]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.263ns  (logic 0.580ns (13.606%)  route 3.683ns (86.394%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.445ns = ( 14.445 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.588     7.827    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X11Y64         LUT6 (Prop_lut6_I4_O)        0.124     7.951 r  controller_inst/acc_reg_reg_i_10__0/O
+                         net (fo=23, routed)          1.095     9.046    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/compute_a[7]
+    DSP48_X0Y25          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/A[25]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.612    14.445    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y25          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.767    
+                         clock uncertainty           -0.035    14.732    
+    DSP48_X0Y25          DSP48E1 (Setup_dsp48e1_CLK_A[25])
+                                                     -3.722    11.010    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[0].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.010    
+                         arrival time                          -9.046    
+  -------------------------------------------------------------------
+                         slack                                  1.963    
+
+Slack (MET) :             1.973ns  (required time - arrival time)
+  Source:                 controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/acc_reg_reg/A[6]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        4.251ns  (logic 0.580ns (13.643%)  route 3.671ns (86.356%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.018ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.443ns = ( 14.443 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.784ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    E15                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.965     0.965 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.980    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.076 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.707     4.784    controller_inst/clk_i_IBUF_BUFG
+    SLICE_X1Y73          FDRE                                         r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y73          FDRE (Prop_fdre_C_Q)         0.456     5.240 r  controller_inst/FSM_sequential_state_reg_reg[0]_rep/Q
+                         net (fo=172, routed)         2.971     8.210    controller_inst/FSM_sequential_state_reg_reg[0]_rep_n_0
+    SLICE_X12Y64         LUT6 (Prop_lut6_I4_O)        0.124     8.334 r  controller_inst/acc_reg_reg_i_11__2/O
+                         net (fo=1, routed)           0.700     9.035    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/compute_a[6]
+    DSP48_X0Y26          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/acc_reg_reg/A[6]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    E15                                               0.000    10.000 r  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    E15                  IBUF (Prop_ibuf_I_O)         0.831    10.831 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.742    clk_i_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.833 r  clk_i_IBUF_BUFG_inst/O
+                         net (fo=230, routed)         1.610    14.443    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/clk_i_IBUF_BUFG
+    DSP48_X0Y26          DSP48E1                                      r  compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/acc_reg_reg/CLK
+                         clock pessimism              0.322    14.765    
+                         clock uncertainty           -0.035    14.730    
+    DSP48_X0Y26          DSP48E1 (Setup_dsp48e1_CLK_A[6])
+                                                     -3.722    11.008    compute_inst/gen_valid_config.gen_pes[0].pe_inst/gen_macs[3].mac_inst/acc_reg_reg
+  -------------------------------------------------------------------
+                         required time                         11.008    
+                         arrival time                          -9.035    
+  -------------------------------------------------------------------
+                         slack                                  1.973    
+
+
+
+

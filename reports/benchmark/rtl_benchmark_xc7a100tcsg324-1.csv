@@ -1,0 +1,13 @@
+id,fpga_part,configuration,compute_cycles,load_cycles,read_cycles,ideal_cycles,mac_operations
+S01,xc7a100tcsg324-1,m4_n4_p4_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,88,16,16,56,64
+S02,xc7a100tcsg324-1,m8_n8_p8_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,608,64,64,352,512
+S03,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto,4480,256,256,2432,4096
+S04,xc7a100tcsg324-1,m16_n16_p16_w8_dsp1_pe1_b4_a-auto_b-auto_c-auto,8704,256,256,8704,4096
+S05,xc7a100tcsg324-1,m16_n16_p16_w8_dsp8_pe2_b4_a-auto_b-auto_c-auto,2432,256,256,1408,4096
+S06,xc7a100tcsg324-1,m16_n16_p16_w8_dsp10_pe2_b4_a-auto_b-auto_c-auto,3968,256,256,1408,4096
+S07,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe1_b4_a-auto_b-auto_c-auto,2560,256,256,2560,4096
+S08,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe4_b4_a-auto_b-auto_c-auto,8512,256,256,2368,4096
+S09,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe2_b8_a-auto_b-auto_c-auto,4480,256,256,2432,4096
+S10,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe2_b4_a-block_b-block_c-block,4480,256,256,2432,4096
+S11,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe2_b4_a-distributed_b-distributed_c-distributed,4480,256,256,2432,4096
+S12,xc7a100tcsg324-1,m16_n16_p16_w8_dsp4_pe2_b4_a-registers_b-registers_c-registers,4480,256,256,2432,4096

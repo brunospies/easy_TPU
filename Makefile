@@ -245,6 +245,10 @@ help:
 	@echo "  make vivado-impl-sweep        Run sequential implementations"
 	@echo "  make vivado-impl-sweep-force  Repeat all implementations"
 	@echo ""
+	@echo "Benchmark targets:"
+	@echo "  make benchmark          Run RTL latency benchmarks"
+	@echo "  make benchmark-collect  Consolidate all experimental results"
+	@echo ""
 	@echo "Configuration variables:"
 	@echo ""
 	@echo "  TB=$(TB)"
@@ -538,6 +542,21 @@ vivado-impl-sweep-force: check-vivado
 		VIVADO_JOBS="$(VIVADO_JOBS)" \
 		bash "$(VIVADO_SCRIPT_DIR)/run_implementations.sh" --force
 
+################################################################################
+# Architecture benchmarks
+################################################################################
+
+.PHONY: benchmark
+.PHONY: benchmark-collect
+
+benchmark:
+	@GHDL="$(GHDL)" \
+		FPGA_PART="$(FPGA_PART)" \
+		bash "$(ROOT_DIR)/scripts/benchmark/run_benchmark.sh"
+
+benchmark-collect:
+	@python3 "$(ROOT_DIR)/scripts/benchmark/collect_results.py" \
+		--part "$(FPGA_PART)"
 
 # ==============================================================================
 # Cleanup

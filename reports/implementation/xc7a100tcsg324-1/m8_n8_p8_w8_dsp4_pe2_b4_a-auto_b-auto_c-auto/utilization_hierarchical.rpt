@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 12 21:54:02 2026
+| Host         : bruno-Vivobook-Go-E1504FA-E1504FA running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/reports/implementation/xc7a100tcsg324-1/m8_n8_p8_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto/utilization_hierarchical.rpt
+| Design       : TPU_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|      Instance     |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| TPU_top           |             (top) |        316 |        268 |      48 |    0 | 127 |      0 |      1 |          4 |
+|   (TPU_top)       |             (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   controller_inst |    tpu_controller |        166 |        166 |       0 |    0 |  63 |      0 |      0 |          0 |
+|   memory_a_inst   |   tpu_memory_bank |         56 |         32 |      24 |    0 |  32 |      0 |      0 |          0 |
+|   memory_b_inst   | tpu_memory_bank_0 |         56 |         32 |      24 |    0 |  32 |      0 |      0 |          0 |
++-------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

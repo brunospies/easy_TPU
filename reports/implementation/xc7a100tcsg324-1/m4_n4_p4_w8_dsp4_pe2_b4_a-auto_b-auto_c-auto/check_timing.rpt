@@ -1,0 +1,185 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 12 21:51:57 2026
+| Host         : bruno-Vivobook-Go-E1504FA-E1504FA running 64-bit Ubuntu 24.04.4 LTS
+| Command      : check_timing -verbose -file /home/bruno/Documents/BRAFITEC/ENSEIRB/S9/IA_EMBARQUE/easy_TPU/reports/implementation/xc7a100tcsg324-1/m4_n4_p4_w8_dsp4_pe2_b4_a-auto_b-auto_c-auto/check_timing.rpt
+| Design       : TPU_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (33)
+6. checking no_output_delay (52)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (33)
+-------------------------------
+ There are 33 input ports with no input delay specified. (HIGH)
+
+a_wr_addr_i[0]
+a_wr_addr_i[1]
+a_wr_addr_i[2]
+a_wr_addr_i[3]
+a_wr_data_i[0]
+a_wr_data_i[1]
+a_wr_data_i[2]
+a_wr_data_i[3]
+a_wr_data_i[4]
+a_wr_data_i[5]
+a_wr_data_i[6]
+a_wr_data_i[7]
+a_wr_en_i
+b_wr_addr_i[0]
+b_wr_addr_i[1]
+b_wr_addr_i[2]
+b_wr_addr_i[3]
+b_wr_data_i[0]
+b_wr_data_i[1]
+b_wr_data_i[2]
+b_wr_data_i[3]
+b_wr_data_i[4]
+b_wr_data_i[5]
+b_wr_data_i[6]
+b_wr_data_i[7]
+b_wr_en_i
+c_rd_addr_i[0]
+c_rd_addr_i[1]
+c_rd_addr_i[2]
+c_rd_addr_i[3]
+c_rd_en_i
+rst_i
+start_i
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (52)
+--------------------------------
+ There are 52 ports with no output delay specified. (HIGH)
+
+busy_o
+c_rd_data_o[0]
+c_rd_data_o[10]
+c_rd_data_o[11]
+c_rd_data_o[12]
+c_rd_data_o[13]
+c_rd_data_o[14]
+c_rd_data_o[15]
+c_rd_data_o[16]
+c_rd_data_o[17]
+c_rd_data_o[1]
+c_rd_data_o[2]
+c_rd_data_o[3]
+c_rd_data_o[4]
+c_rd_data_o[5]
+c_rd_data_o[6]
+c_rd_data_o[7]
+c_rd_data_o[8]
+c_rd_data_o[9]
+cycle_count_o[0]
+cycle_count_o[10]
+cycle_count_o[11]
+cycle_count_o[12]
+cycle_count_o[13]
+cycle_count_o[14]
+cycle_count_o[15]
+cycle_count_o[16]
+cycle_count_o[17]
+cycle_count_o[18]
+cycle_count_o[19]
+cycle_count_o[1]
+cycle_count_o[20]
+cycle_count_o[21]
+cycle_count_o[22]
+cycle_count_o[23]
+cycle_count_o[24]
+cycle_count_o[25]
+cycle_count_o[26]
+cycle_count_o[27]
+cycle_count_o[28]
+cycle_count_o[29]
+cycle_count_o[2]
+cycle_count_o[30]
+cycle_count_o[31]
+cycle_count_o[3]
+cycle_count_o[4]
+cycle_count_o[5]
+cycle_count_o[6]
+cycle_count_o[7]
+cycle_count_o[8]
+cycle_count_o[9]
+done_o
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+

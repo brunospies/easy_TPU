@@ -2,7 +2,7 @@
 -- Project     : easy_TPU
 -- File        : tpu_mac.vhd
 -- Author      : Bruno Spies
--- Created     : 2026-12-12
+-- Created     : 2026-12-10
 --
 -- Description :
 --   Parameterizable signed multiply-accumulate unit designed for
