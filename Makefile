@@ -93,7 +93,8 @@ TESTBENCHES := \
     tb_tpu_matrix_memory \
     tb_tpu_pe \
     tb_tpu_compute_array \
-    tb_tpu_memory_bank
+    tb_tpu_memory_bank \
+    tb_tpu_controller
 
 tb_tpu_mac_SRC := $(TB_DIR)/vhdl/tb_tpu_mac.vhd
 tb_tpu_mac_PASS := ALL TPU MAC TESTS PASSED
@@ -109,6 +110,9 @@ tb_tpu_compute_array_PASS := ALL TPU COMPUTE ARRAY TESTS PASSED
 
 tb_tpu_memory_bank_SRC := $(TB_DIR)/vhdl/tb_tpu_memory_bank.vhd
 tb_tpu_memory_bank_PASS := ALL TPU MEMORY BANK TESTS PASSED
+
+tb_tpu_controller_SRC := $(TB_DIR)/vhdl/tb_tpu_controller.vhd
+tb_tpu_controller_PASS := ALL TPU CONTROLLER TESTS PASSED
 
 TB_SRC  = $($(TB)_SRC)
 TB_PASS = $($(TB)_PASS)
@@ -134,7 +138,8 @@ endif
 .PHONY: help
 .PHONY: check check-gtkwave validate
 .PHONY: analyze elaborate sim
-.PHONY: test test-mac test-memory test-pe test-array test-bank wave list
+.PHONY: test test-mac test-memory test-pe test-array test-bank test-controller 
+.PHONY: wave list
 .PHONY: clean
 
 # ==============================================================================
@@ -149,20 +154,21 @@ help:
 	@echo ""
 	@echo "Available targets:"
 	@echo ""
-	@echo "  make help        Show this help message"
-	@echo "  make check       Check required tools"
-	@echo "  make analyze     Analyze VHDL sources"
-	@echo "  make elaborate   Elaborate selected testbench"
-	@echo "  make sim         Run selected testbench"
-	@echo "  make test        Run all registered testbenches"
-	@echo "  make test-mac    Run MAC unit tests"
-	@echo "  make test-memory Run memory unit tests"
-	@echo "  make test-pe     Run PE unit tests"
-	@echo "  make test-array  Run compute array unit tests"
-	@echo "  make test-bank   Run memory bank unit tests"
-	@echo "  make wave        Simulate and open GTKWave"
-	@echo "  make list        List available testbenches"
-	@echo "  make clean       Remove simulation artifacts"
+	@echo "  make help            Show this help message"
+	@echo "  make check           Check required tools"
+	@echo "  make analyze         Analyze VHDL sources"
+	@echo "  make elaborate       Elaborate selected testbench"
+	@echo "  make sim             Run selected testbench"
+	@echo "  make test            Run all registered testbenches"
+	@echo "  make test-mac        Run MAC unit tests"
+	@echo "  make test-memory     Run memory unit tests"
+	@echo "  make test-pe         Run PE unit tests"
+	@echo "  make test-array      Run compute array unit tests"
+	@echo "  make test-bank       Run memory bank unit tests"
+	@echo "  make test-controller Run controller integration tests"
+	@echo "  make wave            Simulate and open GTKWave"
+	@echo "  make list            List available testbenches"
+	@echo "  make clean           Remove simulation artifacts"
 	@echo ""
 	@echo "Configuration variables:"
 	@echo ""
@@ -296,6 +302,9 @@ test-array:
 
 test-bank:
 	@$(MAKE) --no-print-directory sim TB=tb_tpu_memory_bank
+
+test-controller:
+	@$(MAKE) --no-print-directory sim TB=tb_tpu_controller
 
 # ==============================================================================
 # Waveform visualization
