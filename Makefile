@@ -241,6 +241,10 @@ help:
 	@echo "  C_MEM_STYLE=<style>   Matrix C memory style"
 	@echo "  VIVADO_JOBS=<integer> Number of parallel jobs"
 	@echo ""
+	@echo "  make vivado-impl              Run Vivado implementation from checkpoint"
+	@echo "  make vivado-impl-sweep        Run sequential implementations"
+	@echo "  make vivado-impl-sweep-force  Repeat all implementations"
+	@echo ""
 	@echo "Configuration variables:"
 	@echo ""
 	@echo "  TB=$(TB)"
@@ -476,6 +480,64 @@ vivado-synth: check-vivado
 			--b-mem-style "$(B_MEM_STYLE)" \
 			--c-mem-style "$(C_MEM_STYLE)" \
 			--jobs "$(VIVADO_JOBS)"
+
+################################################################################
+# Vivado sweep
+################################################################################
+
+.PHONY: vivado-sweep
+
+vivado-sweep: check-vivado
+	@FPGA_PART="$(FPGA_PART)" \
+		VIVADO="$(VIVADO)" \
+		VIVADO_JOBS="$(VIVADO_JOBS)" \
+		bash "$(VIVADO_SCRIPT_DIR)/run_syntheses.sh"
+
+################################################################################
+# Vivado implementation
+################################################################################
+
+.PHONY: vivado-impl
+
+vivado-impl: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Running Vivado implementation..."
+	@"$(VIVADO)" -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/implement.log" \
+		-journal "$(VIVADO_LOG_DIR)/implement.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/implement.tcl" \
+		-tclargs \
+			--part "$(FPGA_PART)" \
+			--m "$(M)" \
+			--n "$(N)" \
+			--p "$(P)" \
+			--data-width "$(DATA_WIDTH)" \
+			--dsp-count "$(DSP_COUNT)" \
+			--parallelism "$(PARALLELISM)" \
+			--num-banks "$(NUM_BANKS)" \
+			--a-mem-style "$(A_MEM_STYLE)" \
+			--b-mem-style "$(B_MEM_STYLE)" \
+			--c-mem-style "$(C_MEM_STYLE)" \
+			--jobs "$(VIVADO_JOBS)"
+################################################################################
+# Vivado implementation experiments
+################################################################################
+
+.PHONY: vivado-impl-sweep
+.PHONY: vivado-impl-sweep-force
+
+vivado-impl-sweep: check-vivado
+	@FPGA_PART="$(FPGA_PART)" \
+		VIVADO="$(VIVADO)" \
+		VIVADO_JOBS="$(VIVADO_JOBS)" \
+		bash "$(VIVADO_SCRIPT_DIR)/run_implementations.sh"
+
+vivado-impl-sweep-force: check-vivado
+	@FPGA_PART="$(FPGA_PART)" \
+		VIVADO="$(VIVADO)" \
+		VIVADO_JOBS="$(VIVADO_JOBS)" \
+		bash "$(VIVADO_SCRIPT_DIR)/run_implementations.sh" --force
+
 
 # ==============================================================================
 # Cleanup
