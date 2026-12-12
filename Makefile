@@ -75,7 +75,7 @@ MEMORY_SRC := \
 
 CONTROL_SRC := $(SRC_DIR)/control/tpu_controller.vhd
 
-TOP_SRC:= 
+TOP_SRC :=  $(SRC_DIR)/TPU_top.vhd
 
 RTL_SRC := \
     $(PKG_SRC) \
