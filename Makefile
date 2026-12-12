@@ -121,6 +121,70 @@ tb_TPU_top_PASS := ALL TPU TOP TESTS PASSED
 TB_SRC  = $($(TB)_SRC)
 TB_PASS = $($(TB)_PASS)
 
+################################################################################
+# Vivado configuration
+################################################################################
+
+VIVADO ?= vivado
+
+FPGA_PART ?= xc7a100tcsg324-1
+
+VIVADO_DIR := $(BUILD_DIR)/vivado
+VIVADO_SCRIPT_DIR := $(ROOT_DIR)/scripts/vivado
+
+VIVADO_PROJECT_NAME := easy_TPU
+VIVADO_PROJECT_DIR := $(VIVADO_DIR)/$(VIVADO_PROJECT_NAME)
+
+VIVADO_PROJECT_FILE := $(VIVADO_PROJECT_DIR)/$(VIVADO_PROJECT_NAME).xpr
+
+VIVADO_LOG_DIR := $(VIVADO_DIR)/logs
+
+################################################################################
+# Vivado project management
+################################################################################
+
+.PHONY: check-vivado
+.PHONY: vivado-create
+.PHONY: vivado-recreate
+.PHONY: vivado-gui
+.PHONY: vivado-clean
+
+check-vivado:
+	@command -v "$(VIVADO)" >/dev/null 2>&1 || { \
+		echo "[ERROR] Vivado executable not found: $(VIVADO)"; \
+		exit 1; \
+	}
+
+vivado-create: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Creating Vivado project..."
+	@$(VIVADO) -mode batch \
+		-log "$(VIVADO_LOG_DIR)/create_project.log" \
+		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
+		-tclargs --part "$(FPGA_PART)"
+
+vivado-recreate: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Recreating Vivado project..."
+	@$(VIVADO) -mode batch \
+		-log "$(VIVADO_LOG_DIR)/create_project.log" \
+		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
+		-tclargs --part "$(FPGA_PART)" --force
+
+vivado-gui: check-vivado
+	@test -f "$(VIVADO_PROJECT_FILE)" || { \
+		echo "[ERROR] Vivado project not found"; \
+		echo "[INFO] Run make vivado-create first"; \
+		exit 1; \
+	}
+	@$(VIVADO) -mode gui "$(VIVADO_PROJECT_FILE)"
+
+vivado-clean:
+	@echo "[CLEAN] Removing Vivado build files..."
+	@rm -rf "$(VIVADO_DIR)"
+
 # ==============================================================================
 # Simulation output files
 # ==============================================================================
@@ -184,6 +248,16 @@ help:
 	@echo ""
 	@echo "Example:"
 	@echo "  make sim TB=tb_tpu_mac"
+	@echo ""
+	@echo "Vivado targets:"
+	@echo "  make vivado-create    Create Vivado project"
+	@echo "  make vivado-recreate  Overwrite existing Vivado project"
+	@echo "  make vivado-gui       Open Vivado graphical interface"
+	@echo "  make vivado-clean     Remove Vivado build files"
+	@echo ""
+	@echo "Vivado options:"
+	@echo "  FPGA_PART=<part>      Select target FPGA"
+	@echo "  VIVADO=<path>         Select Vivado executable"
 	@echo ""
 	@echo "============================================================"
 
