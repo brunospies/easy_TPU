@@ -127,6 +127,8 @@ TB_PASS = $($(TB)_PASS)
 
 VIVADO ?= vivado
 
+VIVADO_FLAGS ?= -notrace
+
 FPGA_PART ?= xc7a100tcsg324-1
 
 VIVADO_DIR := $(BUILD_DIR)/vivado
@@ -140,50 +142,25 @@ VIVADO_PROJECT_FILE := $(VIVADO_PROJECT_DIR)/$(VIVADO_PROJECT_NAME).xpr
 VIVADO_LOG_DIR := $(VIVADO_DIR)/logs
 
 ################################################################################
-# Vivado project management
+# TPU architecture configuration
 ################################################################################
 
-.PHONY: check-vivado
-.PHONY: vivado-create
-.PHONY: vivado-recreate
-.PHONY: vivado-gui
-.PHONY: vivado-clean
+M ?= 4
+N ?= 4
+P ?= 4
 
-check-vivado:
-	@command -v "$(VIVADO)" >/dev/null 2>&1 || { \
-		echo "[ERROR] Vivado executable not found: $(VIVADO)"; \
-		exit 1; \
-	}
+DATA_WIDTH ?= 8
 
-vivado-create: check-vivado
-	@mkdir -p "$(VIVADO_LOG_DIR)"
-	@echo "[BUILD] Creating Vivado project..."
-	@$(VIVADO) -mode batch \
-		-log "$(VIVADO_LOG_DIR)/create_project.log" \
-		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
-		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
-		-tclargs --part "$(FPGA_PART)"
+DSP_COUNT ?= 4
+PARALLELISM ?= 2
 
-vivado-recreate: check-vivado
-	@mkdir -p "$(VIVADO_LOG_DIR)"
-	@echo "[BUILD] Recreating Vivado project..."
-	@$(VIVADO) -mode batch \
-		-log "$(VIVADO_LOG_DIR)/create_project.log" \
-		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
-		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
-		-tclargs --part "$(FPGA_PART)" --force
+NUM_BANKS ?= $(DSP_COUNT)
 
-vivado-gui: check-vivado
-	@test -f "$(VIVADO_PROJECT_FILE)" || { \
-		echo "[ERROR] Vivado project not found"; \
-		echo "[INFO] Run make vivado-create first"; \
-		exit 1; \
-	}
-	@$(VIVADO) -mode gui "$(VIVADO_PROJECT_FILE)"
+A_MEM_STYLE ?= auto
+B_MEM_STYLE ?= auto
+C_MEM_STYLE ?= auto
 
-vivado-clean:
-	@echo "[CLEAN] Removing Vivado build files..."
-	@rm -rf "$(VIVADO_DIR)"
+VIVADO_JOBS ?= 2
 
 # ==============================================================================
 # Simulation output files
@@ -239,16 +216,6 @@ help:
 	@echo "  make list            List available testbenches"
 	@echo "  make clean           Remove simulation artifacts"
 	@echo ""
-	@echo "Configuration variables:"
-	@echo ""
-	@echo "  TB=$(TB)"
-	@echo "  VHDL_STD=$(VHDL_STD)"
-	@echo "  STOP_TIME=$(STOP_TIME)"
-	@echo "  WAVE=$(WAVE)"
-	@echo ""
-	@echo "Example:"
-	@echo "  make sim TB=tb_tpu_mac"
-	@echo ""
 	@echo "Vivado targets:"
 	@echo "  make vivado-create    Create Vivado project"
 	@echo "  make vivado-recreate  Overwrite existing Vivado project"
@@ -259,6 +226,30 @@ help:
 	@echo "  FPGA_PART=<part>      Select target FPGA"
 	@echo "  VIVADO=<path>         Select Vivado executable"
 	@echo ""
+	@echo "  make vivado-synth     Run Vivado synthesis"
+	@echo ""
+	@echo "Architecture options:"
+	@echo "  M=<integer>           Matrix A rows"
+	@echo "  N=<integer>           Inner matrix dimension"
+	@echo "  P=<integer>           Matrix B columns"
+	@echo "  DATA_WIDTH=<integer>  Operand width"
+	@echo "  DSP_COUNT=<integer>   Number of MAC units"
+	@echo "  PARALLELISM=<integer> Number of PEs"
+	@echo "  NUM_BANKS=<integer>   Input memory banks"
+	@echo "  A_MEM_STYLE=<style>   Matrix A memory style"
+	@echo "  B_MEM_STYLE=<style>   Matrix B memory style"
+	@echo "  C_MEM_STYLE=<style>   Matrix C memory style"
+	@echo "  VIVADO_JOBS=<integer> Number of parallel jobs"
+	@echo ""
+	@echo "Configuration variables:"
+	@echo ""
+	@echo "  TB=$(TB)"
+	@echo "  VHDL_STD=$(VHDL_STD)"
+	@echo "  STOP_TIME=$(STOP_TIME)"
+	@echo "  WAVE=$(WAVE)"
+	@echo ""
+	@echo "Example:"
+	@echo "  make sim TB=tb_tpu_mac"
 	@echo "============================================================"
 
 # ==============================================================================
@@ -408,6 +399,83 @@ list:
 	    echo "  - $$tb"; \
 	done
 	@echo ""
+
+################################################################################
+# Vivado project management
+################################################################################
+
+.PHONY: check-vivado
+.PHONY: vivado-create
+.PHONY: vivado-recreate
+.PHONY: vivado-gui
+.PHONY: vivado-clean
+
+check-vivado:
+	@command -v "$(VIVADO)" >/dev/null 2>&1 || { \
+		echo "[ERROR] Vivado executable not found: $(VIVADO)"; \
+		exit 1; \
+	}
+
+vivado-create: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Creating Vivado project..."
+	@$(VIVADO) -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/create_project.log" \
+		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
+		-tclargs --part "$(FPGA_PART)"
+
+vivado-recreate: check-vivado
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Recreating Vivado project..."
+	@$(VIVADO) -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/create_project.log" \
+		-journal "$(VIVADO_LOG_DIR)/create_project.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/create_project.tcl" \
+		-tclargs --part "$(FPGA_PART)" --force
+
+vivado-gui: check-vivado
+	@test -f "$(VIVADO_PROJECT_FILE)" || { \
+		echo "[ERROR] Vivado project not found"; \
+		echo "[INFO] Run make vivado-create first"; \
+		exit 1; \
+	}
+	@$(VIVADO) -mode gui "$(VIVADO_PROJECT_FILE)"
+
+vivado-clean:
+	@echo "[CLEAN] Removing Vivado build files..."
+	@rm -rf "$(VIVADO_DIR)"
+
+################################################################################
+# Vivado synthesis
+################################################################################
+
+.PHONY: vivado-synth
+
+vivado-synth: check-vivado
+	@test -f "$(VIVADO_PROJECT_FILE)" || { \
+		echo "[ERROR] Vivado project not found"; \
+		echo "[INFO] Run make vivado-create first"; \
+		exit 1; \
+	}
+	@mkdir -p "$(VIVADO_LOG_DIR)"
+	@echo "[BUILD] Running Vivado synthesis..."
+	@"$(VIVADO)" -mode batch $(VIVADO_FLAGS) \
+		-log "$(VIVADO_LOG_DIR)/synthesize.log" \
+		-journal "$(VIVADO_LOG_DIR)/synthesize.jou" \
+		-source "$(VIVADO_SCRIPT_DIR)/synthesize.tcl" \
+		-tclargs \
+			--m "$(M)" \
+			--n "$(N)" \
+			--p "$(P)" \
+			--data-width "$(DATA_WIDTH)" \
+			--dsp-count "$(DSP_COUNT)" \
+			--parallelism "$(PARALLELISM)" \
+			--num-banks "$(NUM_BANKS)" \
+			--a-mem-style "$(A_MEM_STYLE)" \
+			--b-mem-style "$(B_MEM_STYLE)" \
+			--c-mem-style "$(C_MEM_STYLE)" \
+			--jobs "$(VIVADO_JOBS)"
 
 # ==============================================================================
 # Cleanup
