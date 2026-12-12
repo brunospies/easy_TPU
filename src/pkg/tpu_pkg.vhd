@@ -54,6 +54,11 @@ package tpu_pkg is
         n          : positive
     ) return positive;
 
+    function ceil_div(
+        numerator   : positive;
+        denominator : positive
+    ) return positive;
+
 end package tpu_pkg;
 
 
@@ -99,5 +104,17 @@ package body tpu_pkg is
     begin
         return 2 * data_width + clog2(n);
     end function;
+
+    ------------------------------------------------------------------------
+    -- Ceiling integer division
+    ------------------------------------------------------------------------
+
+    function ceil_div(
+        numerator   : positive;
+        denominator : positive
+    ) return positive is
+    begin
+        return 1 + (numerator - 1) / denominator;
+    end function ceil_div;
 
 end package body tpu_pkg;
