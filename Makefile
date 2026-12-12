@@ -251,6 +251,7 @@ help:
 	@echo ""
 	@echo "  make vivado-archive        Create project archive"
 	@echo "  make vivado-archive-force  Overwrite project archive"
+	@echo "  make benchmark-plot     Generate benchmark figures"
 	@echo ""
 	@echo "Configuration variables:"
 	@echo ""
@@ -583,6 +584,16 @@ benchmark:
 
 benchmark-collect:
 	@python3 "$(ROOT_DIR)/scripts/benchmark/collect_results.py" \
+		--part "$(FPGA_PART)"
+
+################################################################################
+# Benchmark visualization
+################################################################################
+
+.PHONY: benchmark-plot
+
+benchmark-plot:
+	@python3 "$(ROOT_DIR)/scripts/benchmark/plot_results.py" \
 		--part "$(FPGA_PART)"
 
 # ==============================================================================
