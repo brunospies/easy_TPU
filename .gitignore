@@ -1,0 +1,36 @@
+# Vivado generated projects
+build/
+.Xil/
+*.jou
+*.log
+*.str
+*.xpr
+*.dcp
+*.wdb
+*.bit
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+
+# GHDL
+work-obj*.cf
+*.ghw
+*.vcd
+*.fst
+
+# cocotb
+sim_build/
+results.xml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors
+.vscode/
+.idea/
+

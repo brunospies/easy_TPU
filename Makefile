@@ -1,1 +1,293 @@
 
+
+# ------------------------------------------------------------------------------
+# Project     : easy_TPU
+# File        : Makefile
+# Author      : Bruno Spies
+# Created     : 2026-12-12
+#
+# Description :
+#   Build and simulation automation for the easy_TPU project.
+#   Provides VHDL analysis, elaboration, simulation, unit testing
+#   and waveform visualization using GHDL and GTKWave.
+# ------------------------------------------------------------------------------
+
+# ==============================================================================
+# Make configuration
+# ==============================================================================
+
+SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
+
+.DEFAULT_GOAL := help
+
+# ==============================================================================
+# Project directories
+# ==============================================================================
+
+ROOT_DIR  := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+SRC_DIR   := $(ROOT_DIR)/src
+TB_DIR    := $(ROOT_DIR)/tb
+BUILD_DIR := $(ROOT_DIR)/build
+GHDL_DIR  := $(BUILD_DIR)/ghdl
+
+# ==============================================================================
+# Tools
+# ==============================================================================
+
+GHDL    ?= ghdl
+GTKWAVE ?= gtkwave
+
+# ==============================================================================
+# Simulation configuration
+# ==============================================================================
+
+VHDL_STD  ?= 08
+TB        ?= tb_tpu_mac
+STOP_TIME ?= 100us
+WAVE      ?= 1
+
+GHDL_FLAGS ?= --std=$(VHDL_STD)
+SIM_FLAGS  ?= --assert-level=failure
+
+# ==============================================================================
+# RTL sources
+#
+# Keep files in dependency order:
+#   1. Packages
+#   2. Arithmetic units
+#   3. Memory units
+#   4. Processing elements
+#   5. Control units
+#   6. Top-level entity
+# ==============================================================================
+
+PKG_SRC := \
+    $(SRC_DIR)/pkg/tpu_pkg.vhd
+
+COMPUTE_SRC := \
+    $(SRC_DIR)/compute/tpu_mac.vhd
+
+MEMORY_SRC :=
+
+CONTROL_SRC :=
+
+TOP_SRC :=
+
+RTL_SRC := \
+    $(PKG_SRC) \
+    $(COMPUTE_SRC) \
+    $(MEMORY_SRC) \
+    $(CONTROL_SRC) \
+    $(TOP_SRC)
+
+# ==============================================================================
+# Testbench registry
+# ==============================================================================
+
+TESTBENCHES := \
+    tb_tpu_mac
+
+tb_tpu_mac_SRC := $(TB_DIR)/vhdl/tb_tpu_mac.vhd
+tb_tpu_mac_PASS := ALL TPU MAC TESTS PASSED
+
+TB_SRC  = $($(TB)_SRC)
+TB_PASS = $($(TB)_PASS)
+
+# ==============================================================================
+# Simulation output files
+# ==============================================================================
+
+SIM_DIR   = $(GHDL_DIR)/$(TB)
+WAVE_FILE = $(SIM_DIR)/$(TB).ghw
+LOG_FILE  = $(SIM_DIR)/simulation.log
+
+ifeq ($(WAVE),1)
+    WAVE_FLAGS = --wave="$(WAVE_FILE)"
+else
+    WAVE_FLAGS =
+endif
+
+# ==============================================================================
+# Targets
+# ==============================================================================
+
+.PHONY: help
+.PHONY: check check-gtkwave validate
+.PHONY: analyze elaborate sim
+.PHONY: test test-mac wave list
+.PHONY: clean
+
+# ==============================================================================
+# Help
+# ==============================================================================
+
+help:
+	@echo ""
+	@echo "============================================================"
+	@echo " easy_TPU - Build and Simulation System"
+	@echo "============================================================"
+	@echo ""
+	@echo "Available targets:"
+	@echo ""
+	@echo "  make help       Show this help message"
+	@echo "  make check      Check required tools"
+	@echo "  make analyze    Analyze VHDL sources"
+	@echo "  make elaborate  Elaborate selected testbench"
+	@echo "  make sim        Run selected testbench"
+	@echo "  make test       Run all registered testbenches"
+	@echo "  make test-mac   Run MAC unit tests"
+	@echo "  make wave       Simulate and open GTKWave"
+	@echo "  make list       List available testbenches"
+	@echo "  make clean      Remove simulation artifacts"
+	@echo ""
+	@echo "Configuration variables:"
+	@echo ""
+	@echo "  TB=$(TB)"
+	@echo "  VHDL_STD=$(VHDL_STD)"
+	@echo "  STOP_TIME=$(STOP_TIME)"
+	@echo "  WAVE=$(WAVE)"
+	@echo ""
+	@echo "Example:"
+	@echo "  make sim TB=tb_tpu_mac"
+	@echo ""
+	@echo "============================================================"
+
+# ==============================================================================
+# Dependency checks
+# ==============================================================================
+
+check:
+	@echo "[CHECK] Checking GHDL..."
+	@command -v "$(GHDL)" >/dev/null 2>&1 || { \
+	    echo "[ERROR] GHDL not found."; \
+	    exit 1; \
+	}
+	@"$(GHDL)" --version
+	@echo "[OK] GHDL is available."
+
+check-gtkwave:
+	@echo "[CHECK] Checking GTKWave..."
+	@command -v "$(GTKWAVE)" >/dev/null 2>&1 || { \
+	    echo "[ERROR] GTKWave not found."; \
+	    exit 1; \
+	}
+	@echo "[OK] GTKWave is available."
+
+# ==============================================================================
+# Configuration validation
+# ==============================================================================
+
+validate:
+	@if [ -z "$(filter $(TB),$(TESTBENCHES))" ]; then \
+	    echo "[ERROR] Unknown testbench: $(TB)"; \
+	    echo "[INFO] Run 'make list' for available testbenches."; \
+	    exit 1; \
+	fi
+	@if [ "$(WAVE)" != "0" ] && [ "$(WAVE)" != "1" ]; then \
+	    echo "[ERROR] WAVE must be 0 or 1."; \
+	    exit 1; \
+	fi
+	@for file in $(RTL_SRC) $(TB_SRC); do \
+	    if [ ! -f "$$file" ]; then \
+	        echo "[ERROR] Source file not found: $$file"; \
+	        exit 1; \
+	    fi; \
+	done
+
+# ==============================================================================
+# VHDL analysis
+# ==============================================================================
+
+analyze: check validate
+	@echo ""
+	@echo "[BUILD] Analyzing VHDL sources..."
+	@mkdir -p "$(SIM_DIR)"
+	@cd "$(SIM_DIR)" && \
+	    "$(GHDL)" -a $(GHDL_FLAGS) $(RTL_SRC) $(TB_SRC)
+	@echo "[OK] Analysis completed."
+
+# ==============================================================================
+# Testbench elaboration
+# ==============================================================================
+
+elaborate: analyze
+	@echo ""
+	@echo "[BUILD] Elaborating $(TB)..."
+	@cd "$(SIM_DIR)" && \
+	    "$(GHDL)" -e $(GHDL_FLAGS) "$(TB)"
+	@echo "[OK] Elaboration completed."
+
+# ==============================================================================
+# Simulation
+# ==============================================================================
+
+sim: elaborate
+	@echo ""
+	@echo "[SIM] Running $(TB)..."
+	@echo "[SIM] Stop time: $(STOP_TIME)"
+	@echo ""
+	@cd "$(SIM_DIR)" && \
+	    "$(GHDL)" -r $(GHDL_FLAGS) "$(TB)" \
+	        $(SIM_FLAGS) \
+	        --stop-time=$(STOP_TIME) \
+	        $(WAVE_FLAGS) \
+	        2>&1 | tee "$(LOG_FILE)"
+	@grep -Fq -- "$(TB_PASS)" "$(LOG_FILE)" || { \
+	    echo "[ERROR] Testbench did not complete successfully."; \
+	    echo "[ERROR] Check $(LOG_FILE)"; \
+	    exit 1; \
+	}
+	@echo ""
+	@echo "[OK] Simulation completed successfully."
+	@echo "[INFO] Log: $(LOG_FILE)"
+
+# ==============================================================================
+# Unit tests
+# ==============================================================================
+
+test:
+	@echo ""
+	@echo "[TEST] Running all registered testbenches..."
+	@for tb in $(TESTBENCHES); do \
+	    echo ""; \
+	    echo "[TEST] Running $$tb"; \
+	    $(MAKE) --no-print-directory sim TB="$$tb"; \
+	done
+	@echo ""
+	@echo "============================================================"
+	@echo " ALL TESTBENCHES PASSED"
+	@echo "============================================================"
+
+test-mac:
+	@$(MAKE) --no-print-directory sim TB=tb_tpu_mac
+
+# ==============================================================================
+# Waveform visualization
+# ==============================================================================
+
+wave: check-gtkwave
+	@$(MAKE) --no-print-directory sim TB="$(TB)" WAVE=1
+	@echo "[WAVE] Opening GTKWave..."
+	@"$(GTKWAVE)" "$(WAVE_FILE)"
+
+# ==============================================================================
+# List available testbenches
+# ==============================================================================
+
+list:
+	@echo ""
+	@echo "Available testbenches:"
+	@for tb in $(TESTBENCHES); do \
+	    echo "  - $$tb"; \
+	done
+	@echo ""
+
+# ==============================================================================
+# Cleanup
+# ==============================================================================
+
+clean:
+	@echo "[CLEAN] Removing simulation artifacts..."
+	@rm -rf -- "$(GHDL_DIR)"
+	@echo "[OK] Cleanup completed."
