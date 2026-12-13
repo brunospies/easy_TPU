@@ -25,9 +25,7 @@ entity tpu_compute_array is
     generic (
         DATA_WIDTH : positive := DEFAULT_DATA_WIDTH;
 
-        ACC_WIDTH  : positive := accumulator_width(
-            DATA_WIDTH, DEFAULT_N
-        );
+        ACC_WIDTH  : positive := accumulator_width(DATA_WIDTH, DEFAULT_N);
 
         DSP_COUNT   : positive := DEFAULT_DSP_COUNT;
         PARALLELISM : positive := DEFAULT_PARALLELISM
@@ -40,32 +38,18 @@ entity tpu_compute_array is
         en_i    : in std_logic;
 
         -- Individual PE control
-        pe_en_i : in std_logic_vector(
-            PARALLELISM - 1 downto 0
-        );
-
-        pe_clear_i : in std_logic_vector(
-            PARALLELISM - 1 downto 0
-        );
+        pe_en_i : in std_logic_vector(PARALLELISM - 1 downto 0);
+        pe_clear_i : in std_logic_vector(PARALLELISM - 1 downto 0);
 
         -- Individual MAC lane enables
-        lane_en_i : in std_logic_vector(
-            DSP_COUNT - 1 downto 0
-        );
+        lane_en_i : in std_logic_vector(DSP_COUNT - 1 downto 0);
 
         -- Packed input operands
-        a_i : in std_logic_vector(
-            DSP_COUNT * DATA_WIDTH - 1 downto 0
-        );
-
-        b_i : in std_logic_vector(
-            DSP_COUNT * DATA_WIDTH - 1 downto 0
-        );
+        a_i : in std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
+        b_i : in std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
 
         -- Packed PE results
-        result_o : out std_logic_vector(
-            PARALLELISM * ACC_WIDTH - 1 downto 0
-        )
+        result_o : out std_logic_vector(PARALLELISM * ACC_WIDTH - 1 downto 0)
     );
 end entity tpu_compute_array;
 
@@ -78,26 +62,20 @@ architecture rtl of tpu_compute_array is
 
     constant NUM_PES : positive := PARALLELISM;
 
-    constant MACS_PER_PE : natural :=
-        DSP_COUNT / PARALLELISM;
+    constant MACS_PER_PE : natural := DSP_COUNT / PARALLELISM;
 
     ------------------------------------------------------------------------
     -- Internal types
     ------------------------------------------------------------------------
 
-    type pe_result_array_t is array (
-        0 to NUM_PES - 1
-    ) of signed(ACC_WIDTH - 1 downto 0);
+    type pe_result_array_t is array (0 to NUM_PES - 1) of signed(ACC_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Internal signals
     ------------------------------------------------------------------------
 
     signal pe_result : pe_result_array_t;
-
-    signal pe_en : std_logic_vector(
-        NUM_PES - 1 downto 0
-    );
+    signal pe_en : std_logic_vector(NUM_PES - 1 downto 0);
 
 begin
 
@@ -165,18 +143,14 @@ begin
                     NUM_MACS   => MACS_PER_PE
                 )
                 port map (
-                    clk_i   => clk_i,
-                    rst_i   => rst_i,
-                    en_i    => pe_en(i),
-                    clear_i => pe_clear_i(i),
-
+                    clk_i     => clk_i,
+                    rst_i     => rst_i,
+                    en_i      => pe_en(i),
+                    clear_i   => pe_clear_i(i),
                     lane_en_i => lane_en_i(LANE_HIGH downto LANE_LOW),
-
-                    a_i => a_i(DATA_HIGH downto DATA_LOW),
-
-                    b_i => b_i(DATA_HIGH downto DATA_LOW),
-
-                    result_o => pe_result(i)
+                    a_i       => a_i(DATA_HIGH downto DATA_LOW),
+                    b_i       => b_i(DATA_HIGH downto DATA_LOW),
+                    result_o  => pe_result(i)
                 );
 
             ----------------------------------------------------------------

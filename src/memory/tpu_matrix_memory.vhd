@@ -49,8 +49,7 @@ architecture rtl of tpu_matrix_memory is
     -- Memory type
     ------------------------------------------------------------------------
 
-    type memory_t is array (0 to DEPTH - 1) of
-        std_logic_vector(DATA_WIDTH - 1 downto 0);
+    type memory_t is array (0 to DEPTH - 1) of std_logic_vector(DATA_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Internal signals
@@ -58,8 +57,7 @@ architecture rtl of tpu_matrix_memory is
 
     signal memory : memory_t;
 
-    signal rd_data_reg :
-        std_logic_vector(DATA_WIDTH - 1 downto 0);
+    signal rd_data_reg : std_logic_vector(DATA_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Synthesis attributes

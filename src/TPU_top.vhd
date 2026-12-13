@@ -86,13 +86,9 @@ entity TPU_top is
 
         a_wr_en_i : in std_logic;
 
-        a_wr_addr_i : in unsigned(
-            addr_width(M * N) - 1 downto 0
-        );
+        a_wr_addr_i : in unsigned(addr_width(M * N) - 1 downto 0);
 
-        a_wr_data_i : in std_logic_vector(
-            DATA_WIDTH - 1 downto 0
-        );
+        a_wr_data_i : in std_logic_vector(DATA_WIDTH - 1 downto 0);
 
         --------------------------------------------------------------------
         -- Matrix B loading interface
@@ -106,13 +102,9 @@ entity TPU_top is
 
         b_wr_en_i : in std_logic;
 
-        b_wr_addr_i : in unsigned(
-            addr_width(N * P) - 1 downto 0
-        );
+        b_wr_addr_i : in unsigned(addr_width(N * P) - 1 downto 0);
 
-        b_wr_data_i : in std_logic_vector(
-            DATA_WIDTH - 1 downto 0
-        );
+        b_wr_data_i : in std_logic_vector(DATA_WIDTH - 1 downto 0);
 
         --------------------------------------------------------------------
         -- Matrix C read interface
@@ -123,13 +115,9 @@ entity TPU_top is
 
         c_rd_en_i : in std_logic;
 
-        c_rd_addr_i : in unsigned(
-            addr_width(M * P) - 1 downto 0
-        );
+        c_rd_addr_i : in unsigned(addr_width(M * P) - 1 downto 0);
 
-        c_rd_data_o : out std_logic_vector(
-            ACC_WIDTH - 1 downto 0
-        )
+        c_rd_data_o : out std_logic_vector(ACC_WIDTH - 1 downto 0)
     );
 end entity TPU_top;
 
@@ -144,30 +132,23 @@ architecture rtl of TPU_top is
     constant B_DEPTH : positive := N * P;
     constant C_DEPTH : positive := M * P;
 
-    constant A_ADDR_WIDTH : positive :=
-        addr_width(A_DEPTH);
+    constant A_ADDR_WIDTH : positive := addr_width(A_DEPTH);
 
-    constant B_ADDR_WIDTH : positive :=
-        addr_width(B_DEPTH);
+    constant B_ADDR_WIDTH : positive := addr_width(B_DEPTH);
 
-    constant C_ADDR_WIDTH : positive :=
-        addr_width(C_DEPTH);
+    constant C_ADDR_WIDTH : positive := addr_width(C_DEPTH);
 
     ------------------------------------------------------------------------
     -- Bank configuration
     ------------------------------------------------------------------------
 
-    constant A_BANK_DEPTH : positive :=
-        ceil_div(A_DEPTH, NUM_BANKS);
+    constant A_BANK_DEPTH : positive := ceil_div(A_DEPTH, NUM_BANKS);
 
-    constant B_BANK_DEPTH : positive :=
-        ceil_div(B_DEPTH, NUM_BANKS);
+    constant B_BANK_DEPTH : positive := ceil_div(B_DEPTH, NUM_BANKS);
 
-    constant A_BANK_ADDR_WIDTH : positive :=
-        addr_width(A_BANK_DEPTH);
+    constant A_BANK_ADDR_WIDTH : positive := addr_width(A_BANK_DEPTH);
 
-    constant B_BANK_ADDR_WIDTH : positive :=
-        addr_width(B_BANK_DEPTH);
+    constant B_BANK_ADDR_WIDTH : positive := addr_width(B_BANK_DEPTH);
 
     ------------------------------------------------------------------------
     -- Internal execution status
@@ -186,17 +167,11 @@ architecture rtl of TPU_top is
     -- Matrix A internal read interface
     ------------------------------------------------------------------------
 
-    signal a_rd_en : std_logic_vector(
-        NUM_BANKS - 1 downto 0
-    );
+    signal a_rd_en : std_logic_vector(NUM_BANKS - 1 downto 0);
 
-    signal a_rd_addr : std_logic_vector(
-        NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0
-    );
+    signal a_rd_addr : std_logic_vector(NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0);
 
-    signal a_rd_data : std_logic_vector(
-        NUM_BANKS * DATA_WIDTH - 1 downto 0
-    );
+    signal a_rd_data : std_logic_vector(NUM_BANKS * DATA_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Matrix B internal write interface
@@ -204,25 +179,17 @@ architecture rtl of TPU_top is
 
     signal b_wr_en : std_logic;
 
-    signal b_wr_addr : unsigned(
-        B_ADDR_WIDTH - 1 downto 0
-    );
+    signal b_wr_addr : unsigned(B_ADDR_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Matrix B internal read interface
     ------------------------------------------------------------------------
 
-    signal b_rd_en : std_logic_vector(
-        NUM_BANKS - 1 downto 0
-    );
+    signal b_rd_en : std_logic_vector(NUM_BANKS - 1 downto 0);
 
-    signal b_rd_addr : std_logic_vector(
-        NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0
-    );
+    signal b_rd_addr : std_logic_vector(NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0);
 
-    signal b_rd_data : std_logic_vector(
-        NUM_BANKS * DATA_WIDTH - 1 downto 0
-    );
+    signal b_rd_data : std_logic_vector(NUM_BANKS * DATA_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Compute array control interface
@@ -230,33 +197,21 @@ architecture rtl of TPU_top is
 
     signal compute_en : std_logic;
 
-    signal pe_en : std_logic_vector(
-        PARALLELISM - 1 downto 0
-    );
+    signal pe_en : std_logic_vector(PARALLELISM - 1 downto 0);
 
-    signal pe_clear : std_logic_vector(
-        PARALLELISM - 1 downto 0
-    );
+    signal pe_clear : std_logic_vector(PARALLELISM - 1 downto 0);
 
-    signal lane_en : std_logic_vector(
-        DSP_COUNT - 1 downto 0
-    );
+    signal lane_en : std_logic_vector(DSP_COUNT - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Compute array datapath interface
     ------------------------------------------------------------------------
 
-    signal compute_a : std_logic_vector(
-        DSP_COUNT * DATA_WIDTH - 1 downto 0
-    );
+    signal compute_a : std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
 
-    signal compute_b : std_logic_vector(
-        DSP_COUNT * DATA_WIDTH - 1 downto 0
-    );
+    signal compute_b : std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
 
-    signal compute_result : std_logic_vector(
-        PARALLELISM * ACC_WIDTH - 1 downto 0
-    );
+    signal compute_result : std_logic_vector(PARALLELISM * ACC_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Matrix C internal write interface
@@ -264,13 +219,9 @@ architecture rtl of TPU_top is
 
     signal c_wr_en : std_logic;
 
-    signal c_wr_addr : unsigned(
-        C_ADDR_WIDTH - 1 downto 0
-    );
+    signal c_wr_addr : unsigned(C_ADDR_WIDTH - 1 downto 0);
 
-    signal c_wr_data : std_logic_vector(
-        ACC_WIDTH - 1 downto 0
-    );
+    signal c_wr_data : std_logic_vector(ACC_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Matrix C internal read enable
@@ -355,13 +306,9 @@ begin
                 k_index := external_address / P;
                 j_index := external_address mod P;
 
-                internal_address :=
-                    j_index * N + k_index;
+                internal_address := j_index * N + k_index;
 
-                b_wr_addr <= to_unsigned(
-                    internal_address,
-                    B_ADDR_WIDTH
-                );
+                b_wr_addr <= to_unsigned(internal_address, B_ADDR_WIDTH);
 
                 b_wr_en <= '1';
 
@@ -410,9 +357,7 @@ begin
 
                     if a_wr_en_i = '1' then
 
-                        assert not is_x(
-                            std_logic_vector(a_wr_addr_i)
-                        )
+                        assert not is_x(std_logic_vector(a_wr_addr_i))
                             report "TPU_top: Undefined matrix A address"
                             severity failure;
 
@@ -428,9 +373,7 @@ begin
 
                     if b_wr_en_i = '1' then
 
-                        assert not is_x(
-                            std_logic_vector(b_wr_addr_i)
-                        )
+                        assert not is_x(std_logic_vector(b_wr_addr_i))
                             report "TPU_top: Undefined matrix B address"
                             severity failure;
 
@@ -446,9 +389,7 @@ begin
 
                     if c_rd_en_i = '1' then
 
-                        assert not is_x(
-                            std_logic_vector(c_rd_addr_i)
-                        )
+                        assert not is_x(std_logic_vector(c_rd_addr_i))
                             report "TPU_top: Undefined matrix C address"
                             severity failure;
 

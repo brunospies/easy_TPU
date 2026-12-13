@@ -25,12 +25,9 @@ entity tpu_pe is
     generic (
         DATA_WIDTH : positive := DEFAULT_DATA_WIDTH;
 
-        ACC_WIDTH  : positive := accumulator_width(
-            DATA_WIDTH, DEFAULT_N
-        );
+        ACC_WIDTH  : positive := accumulator_width(DATA_WIDTH, DEFAULT_N);
 
-        NUM_MACS   : positive :=
-            DEFAULT_DSP_COUNT / DEFAULT_PARALLELISM
+        NUM_MACS   : positive := DEFAULT_DSP_COUNT / DEFAULT_PARALLELISM
     );
     port (
         clk_i   : in std_logic;
@@ -39,18 +36,12 @@ entity tpu_pe is
         clear_i : in std_logic;
 
         -- Individual MAC lane enables
-        lane_en_i : in std_logic_vector(
-            NUM_MACS - 1 downto 0
-        );
+        lane_en_i : in std_logic_vector(NUM_MACS - 1 downto 0);
 
         -- Packed input operands
-        a_i : in std_logic_vector(
-            NUM_MACS * DATA_WIDTH - 1 downto 0
-        );
+        a_i : in std_logic_vector(NUM_MACS * DATA_WIDTH - 1 downto 0);
 
-        b_i : in std_logic_vector(
-            NUM_MACS * DATA_WIDTH - 1 downto 0
-        );
+        b_i : in std_logic_vector(NUM_MACS * DATA_WIDTH - 1 downto 0);
 
         -- Reduced accumulation result
         result_o : out signed(ACC_WIDTH - 1 downto 0)
@@ -64,9 +55,7 @@ architecture rtl of tpu_pe is
     -- Internal types
     ------------------------------------------------------------------------
 
-    type accumulator_array_t is array (
-        0 to NUM_MACS - 1
-    ) of signed(ACC_WIDTH - 1 downto 0);
+    type accumulator_array_t is array (0 to NUM_MACS - 1) of signed(ACC_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Internal signals
@@ -74,9 +63,7 @@ architecture rtl of tpu_pe is
 
     signal mac_acc : accumulator_array_t;
 
-    signal mac_en : std_logic_vector(
-        NUM_MACS - 1 downto 0
-    );
+    signal mac_en : std_logic_vector(NUM_MACS - 1 downto 0);
 
     signal result_sum : signed(ACC_WIDTH - 1 downto 0);
 
@@ -124,21 +111,8 @@ begin
                 rst_i   => rst_i,
                 en_i    => mac_en(i),
                 clear_i => clear_i,
-
-                a_i => signed(
-                    a_i(
-                        (i + 1) * DATA_WIDTH - 1
-                        downto i * DATA_WIDTH
-                    )
-                ),
-
-                b_i => signed(
-                    b_i(
-                        (i + 1) * DATA_WIDTH - 1
-                        downto i * DATA_WIDTH
-                    )
-                ),
-
+                a_i => signed(a_i((i + 1) * DATA_WIDTH - 1 downto i * DATA_WIDTH)),
+                b_i => signed(b_i((i + 1) * DATA_WIDTH - 1 downto i * DATA_WIDTH)),
                 acc_o => mac_acc(i)
             );
 
@@ -153,15 +127,12 @@ begin
 
     reduction_proc : process(mac_acc)
 
-        variable sum_value :
-            signed(ACC_WIDTH - 1 downto 0);
+        variable sum_value : signed(ACC_WIDTH - 1 downto 0);
 
     begin
-
         sum_value := (others => '0');
 
         for i in 0 to NUM_MACS - 1 loop
-
             sum_value := sum_value + mac_acc(i);
 
         end loop;

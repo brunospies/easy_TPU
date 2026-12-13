@@ -35,30 +35,18 @@ entity tpu_memory_bank is
         -- Logical write interface
         wr_en_i : in std_logic;
 
-        wr_addr_i : in unsigned(
-            addr_width(DEPTH) - 1 downto 0
-        );
+        wr_addr_i : in unsigned(addr_width(DEPTH) - 1 downto 0);
 
-        wr_data_i : in std_logic_vector(
-            DATA_WIDTH - 1 downto 0
-        );
+        wr_data_i : in std_logic_vector(DATA_WIDTH - 1 downto 0);
 
         -- Individual bank read enables
-        rd_en_i : in std_logic_vector(
-            NUM_BANKS - 1 downto 0
-        );
+        rd_en_i : in std_logic_vector(NUM_BANKS - 1 downto 0);
 
         -- Packed local read addresses
-        rd_addr_i : in std_logic_vector(
-            NUM_BANKS * addr_width(
-                ceil_div(DEPTH, NUM_BANKS)
-            ) - 1 downto 0
-        );
+        rd_addr_i : in std_logic_vector(NUM_BANKS * addr_width(ceil_div(DEPTH, NUM_BANKS)) - 1 downto 0);
 
         -- Packed bank read data
-        rd_data_o : out std_logic_vector(
-            NUM_BANKS * DATA_WIDTH - 1 downto 0
-        )
+        rd_data_o : out std_logic_vector(NUM_BANKS * DATA_WIDTH - 1 downto 0)
     );
 end entity tpu_memory_bank;
 
@@ -69,33 +57,25 @@ architecture rtl of tpu_memory_bank is
     -- Memory bank configuration
     ------------------------------------------------------------------------
 
-    constant BANK_DEPTH : positive :=
-        ceil_div(DEPTH, NUM_BANKS);
+    constant BANK_DEPTH : positive := ceil_div(DEPTH, NUM_BANKS);
 
-    constant BANK_ADDR_WIDTH : positive :=
-        addr_width(BANK_DEPTH);
+    constant BANK_ADDR_WIDTH : positive := addr_width(BANK_DEPTH);
 
     ------------------------------------------------------------------------
     -- Internal types
     ------------------------------------------------------------------------
 
-    subtype bank_address_t is
-        unsigned(BANK_ADDR_WIDTH - 1 downto 0);
+    subtype bank_address_t is unsigned(BANK_ADDR_WIDTH - 1 downto 0);
 
-    subtype bank_data_t is
-        std_logic_vector(DATA_WIDTH - 1 downto 0);
+    subtype bank_data_t is std_logic_vector(DATA_WIDTH - 1 downto 0);
 
-    type bank_data_array_t is array (
-        0 to NUM_BANKS - 1
-    ) of bank_data_t;
+    type bank_data_array_t is array (0 to NUM_BANKS - 1) of bank_data_t;
 
     ------------------------------------------------------------------------
     -- Internal signals
     ------------------------------------------------------------------------
 
-    signal bank_wr_en : std_logic_vector(
-        NUM_BANKS - 1 downto 0
-    );
+    signal bank_wr_en : std_logic_vector(NUM_BANKS - 1 downto 0);
 
     signal bank_wr_addr : bank_address_t;
 
@@ -145,10 +125,7 @@ begin
 
                 bank_wr_en(bank_index) <= '1';
 
-                bank_wr_addr <= to_unsigned(
-                    local_addr,
-                    BANK_ADDR_WIDTH
-                );
+                bank_wr_addr <= to_unsigned(local_addr, BANK_ADDR_WIDTH);
 
             end if;
 
@@ -295,9 +272,7 @@ begin
         -- Pack bank read data into the output bus
         --------------------------------------------------------------------
 
-        rd_data_o(
-            DATA_HIGH downto DATA_LOW
-        ) <= bank_rd_data(i);
+        rd_data_o(DATA_HIGH downto DATA_LOW) <= bank_rd_data(i);
 
     end generate gen_banks;
 

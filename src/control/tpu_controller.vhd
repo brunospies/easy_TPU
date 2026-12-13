@@ -36,8 +36,7 @@ entity tpu_controller is
 
         NUM_BANKS : positive := DSP_COUNT;
 
-        ACC_WIDTH : positive :=
-            accumulator_width(DATA_WIDTH, N)
+        ACC_WIDTH : positive := accumulator_width(DATA_WIDTH, N)
     );
     port (
         clk_i : in std_logic;
@@ -57,81 +56,37 @@ entity tpu_controller is
         -- Matrix A memory interface
         --------------------------------------------------------------------
 
-        a_rd_en_o : out std_logic_vector(
-            NUM_BANKS - 1 downto 0
-        );
-
-        a_rd_addr_o : out std_logic_vector(
-            NUM_BANKS * addr_width(
-                ceil_div(M * N, NUM_BANKS)
-            ) - 1 downto 0
-        );
-
-        a_rd_data_i : in std_logic_vector(
-            NUM_BANKS * DATA_WIDTH - 1 downto 0
-        );
+        a_rd_en_o   : out std_logic_vector(NUM_BANKS - 1 downto 0);
+        a_rd_addr_o : out std_logic_vector(NUM_BANKS * addr_width(ceil_div(M * N, NUM_BANKS)) - 1 downto 0);
+        a_rd_data_i : in std_logic_vector(NUM_BANKS * DATA_WIDTH - 1 downto 0);
 
         --------------------------------------------------------------------
         -- Matrix B memory interface
         --------------------------------------------------------------------
 
-        b_rd_en_o : out std_logic_vector(
-            NUM_BANKS - 1 downto 0
-        );
-
-        b_rd_addr_o : out std_logic_vector(
-            NUM_BANKS * addr_width(
-                ceil_div(N * P, NUM_BANKS)
-            ) - 1 downto 0
-        );
-
-        b_rd_data_i : in std_logic_vector(
-            NUM_BANKS * DATA_WIDTH - 1 downto 0
-        );
+        b_rd_en_o   : out std_logic_vector(NUM_BANKS - 1 downto 0);
+        b_rd_addr_o : out std_logic_vector(NUM_BANKS * addr_width(ceil_div(N * P, NUM_BANKS)) - 1 downto 0);
+        b_rd_data_i : in std_logic_vector(NUM_BANKS * DATA_WIDTH - 1 downto 0);
 
         --------------------------------------------------------------------
         -- Compute array control interface
         --------------------------------------------------------------------
 
-        compute_en_o : out std_logic;
-
-        pe_en_o : out std_logic_vector(
-            PARALLELISM - 1 downto 0
-        );
-
-        pe_clear_o : out std_logic_vector(
-            PARALLELISM - 1 downto 0
-        );
-
-        lane_en_o : out std_logic_vector(
-            DSP_COUNT - 1 downto 0
-        );
-
-        compute_a_o : out std_logic_vector(
-            DSP_COUNT * DATA_WIDTH - 1 downto 0
-        );
-
-        compute_b_o : out std_logic_vector(
-            DSP_COUNT * DATA_WIDTH - 1 downto 0
-        );
-
-        compute_result_i : in std_logic_vector(
-            PARALLELISM * ACC_WIDTH - 1 downto 0
-        );
+        compute_en_o     : out std_logic;
+        pe_en_o          : out std_logic_vector(PARALLELISM - 1 downto 0);
+        pe_clear_o       : out std_logic_vector(PARALLELISM - 1 downto 0);
+        lane_en_o        : out std_logic_vector(DSP_COUNT - 1 downto 0);
+        compute_a_o      : out std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
+        compute_b_o      : out std_logic_vector(DSP_COUNT * DATA_WIDTH - 1 downto 0);
+        compute_result_i : in std_logic_vector(PARALLELISM * ACC_WIDTH - 1 downto 0);
 
         --------------------------------------------------------------------
         -- Matrix C memory interface
         --------------------------------------------------------------------
 
-        c_wr_en_o : out std_logic;
-
-        c_wr_addr_o : out unsigned(
-            addr_width(M * P) - 1 downto 0
-        );
-
-        c_wr_data_o : out std_logic_vector(
-            ACC_WIDTH - 1 downto 0
-        )
+        c_wr_en_o   : out std_logic;
+        c_wr_addr_o : out unsigned(addr_width(M * P) - 1 downto 0);
+        c_wr_data_o : out std_logic_vector(ACC_WIDTH - 1 downto 0)
     );
 end entity tpu_controller;
 
@@ -146,20 +101,15 @@ architecture rtl of tpu_controller is
     constant B_DEPTH : positive := N * P;
     constant C_DEPTH : positive := M * P;
 
-    constant A_BANK_DEPTH : positive :=
-        ceil_div(A_DEPTH, NUM_BANKS);
+    constant A_BANK_DEPTH : positive := ceil_div(A_DEPTH, NUM_BANKS);
 
-    constant B_BANK_DEPTH : positive :=
-        ceil_div(B_DEPTH, NUM_BANKS);
+    constant B_BANK_DEPTH : positive := ceil_div(B_DEPTH, NUM_BANKS);
 
-    constant A_BANK_ADDR_WIDTH : positive :=
-        addr_width(A_BANK_DEPTH);
+    constant A_BANK_ADDR_WIDTH : positive := addr_width(A_BANK_DEPTH);
 
-    constant B_BANK_ADDR_WIDTH : positive :=
-        addr_width(B_BANK_DEPTH);
+    constant B_BANK_ADDR_WIDTH : positive := addr_width(B_BANK_DEPTH);
 
-    constant C_ADDR_WIDTH : positive :=
-        addr_width(C_DEPTH);
+    constant C_ADDR_WIDTH : positive := addr_width(C_DEPTH);
 
     ------------------------------------------------------------------------
     -- Safe MAC group size
@@ -201,26 +151,17 @@ architecture rtl of tpu_controller is
     -- Internal types
     ------------------------------------------------------------------------
 
-    subtype lane_mask_t is
-        std_logic_vector(DSP_COUNT - 1 downto 0);
+    subtype lane_mask_t is std_logic_vector(DSP_COUNT - 1 downto 0);
 
-    subtype bank_mask_t is
-        std_logic_vector(NUM_BANKS - 1 downto 0);
+    subtype bank_mask_t is std_logic_vector(NUM_BANKS - 1 downto 0);
 
-    type bank_index_array_t is array (
-        0 to DSP_COUNT - 1
-    ) of natural range 0 to NUM_BANKS - 1;
+    type bank_index_array_t is array (0 to DSP_COUNT - 1) of natural range 0 to NUM_BANKS - 1;
 
-    type a_address_array_t is array (
-        0 to NUM_BANKS - 1
-    ) of natural range 0 to A_DEPTH - 1;
+    type a_address_array_t is array (0 to NUM_BANKS - 1) of natural range 0 to A_DEPTH - 1;
 
-    type b_address_array_t is array (
-        0 to NUM_BANKS - 1
-    ) of natural range 0 to B_DEPTH - 1;
+    type b_address_array_t is array (0 to NUM_BANKS - 1) of natural range 0 to B_DEPTH - 1;
 
-    constant NO_LANES : lane_mask_t :=
-        (others => '0');
+    constant NO_LANES : lane_mask_t := (others => '0');
 
     ------------------------------------------------------------------------
     -- Execution registers
@@ -228,33 +169,27 @@ architecture rtl of tpu_controller is
 
     signal start_prev_reg : std_logic := '0';
 
-    signal cycle_count_reg :
-        unsigned(31 downto 0) := (others => '0');
+    signal cycle_count_reg : unsigned(31 downto 0) := (others => '0');
 
     -- First logical C address of the current output batch.
 
-    signal batch_base_reg :
-        natural range 0 to C_DEPTH - 1 := 0;
+    signal batch_base_reg : natural range 0 to C_DEPTH - 1 := 0;
 
     -- First k index of the current accumulation group.
 
-    signal k_base_reg :
-        natural range 0 to N - 1 := 0;
+    signal k_base_reg : natural range 0 to N - 1 := 0;
 
     -- PE currently being written to matrix C.
 
-    signal store_pe_reg :
-        natural range 0 to PARALLELISM - 1 := 0;
+    signal store_pe_reg : natural range 0 to PARALLELISM - 1 := 0;
 
     ------------------------------------------------------------------------
     -- Pending and selected MAC operations
     ------------------------------------------------------------------------
 
-    signal pending_reg : lane_mask_t :=
-        (others => '0');
+    signal pending_reg : lane_mask_t := (others => '0');
 
-    signal selected_reg : lane_mask_t :=
-        (others => '0');
+    signal selected_reg : lane_mask_t := (others => '0');
 
     signal selected_next : lane_mask_t;
 
@@ -262,11 +197,9 @@ architecture rtl of tpu_controller is
     -- Registered operand routing
     ------------------------------------------------------------------------
 
-    signal a_bank_map_reg : bank_index_array_t :=
-        (others => 0);
+    signal a_bank_map_reg : bank_index_array_t := (others => 0);
 
-    signal b_bank_map_reg : bank_index_array_t :=
-        (others => 0);
+    signal b_bank_map_reg : bank_index_array_t := (others => 0);
 
     signal a_bank_map_next : bank_index_array_t;
     signal b_bank_map_next : bank_index_array_t;
@@ -278,13 +211,9 @@ architecture rtl of tpu_controller is
     signal sched_a_en : bank_mask_t;
     signal sched_b_en : bank_mask_t;
 
-    signal sched_a_addr : std_logic_vector(
-        NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0
-    );
+    signal sched_a_addr : std_logic_vector(NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0);
 
-    signal sched_b_addr : std_logic_vector(
-        NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0
-    );
+    signal sched_b_addr : std_logic_vector(NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0);
 
     ------------------------------------------------------------------------
     -- Generate valid MAC mask for a group of dot products
@@ -297,8 +226,7 @@ architecture rtl of tpu_controller is
         k_base     : natural
     ) return lane_mask_t is
 
-        variable mask_value : lane_mask_t :=
-            (others => '0');
+        variable mask_value : lane_mask_t := (others => '0');
 
         variable pe_index    : natural;
         variable lane_index  : natural;
@@ -315,10 +243,7 @@ architecture rtl of tpu_controller is
             c_index := batch_base + pe_index;
             k_index := k_base + lane_index;
 
-            if pe_index < PARALLELISM and
-               c_index < C_DEPTH and
-               k_index < N
-            then
+            if pe_index < PARALLELISM and c_index < C_DEPTH and k_index < N then
 
                 mask_value(mac) := '1';
 
@@ -388,13 +313,9 @@ begin
         variable a_routes : bank_index_array_t;
         variable b_routes : bank_index_array_t;
 
-        variable a_addr_bus : std_logic_vector(
-            NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0
-        );
+        variable a_addr_bus : std_logic_vector(NUM_BANKS * A_BANK_ADDR_WIDTH - 1 downto 0);
 
-        variable b_addr_bus : std_logic_vector(
-            NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0
-        );
+        variable b_addr_bus : std_logic_vector(NUM_BANKS * B_BANK_ADDR_WIDTH - 1 downto 0);
 
         variable pe_index   : natural;
         variable lane_index : natural;
@@ -447,20 +368,16 @@ begin
                     -- Determine matrix coordinates
                     --------------------------------------------------------
 
-                    pe_index :=
-                        mac / MACS_PER_PE;
+                    pe_index := mac / MACS_PER_PE;
 
-                    lane_index :=
-                        mac mod MACS_PER_PE;
+                    lane_index := mac mod MACS_PER_PE;
 
-                    c_index :=
-                        batch_base_reg + pe_index;
+                    c_index := batch_base_reg + pe_index;
 
                     i_index := c_index / P;
                     j_index := c_index mod P;
 
-                    k_index :=
-                        k_base_reg + lane_index;
+                    k_index := k_base_reg + lane_index;
 
                     --------------------------------------------------------
                     -- Logical matrix addresses
@@ -469,11 +386,9 @@ begin
                     -- B is stored in transposed order.
                     --------------------------------------------------------
 
-                    a_address :=
-                        i_index * N + k_index;
+                    a_address := i_index * N + k_index;
 
-                    b_address :=
-                        j_index * N + k_index;
+                    b_address := j_index * N + k_index;
 
                     --------------------------------------------------------
                     -- Memory bank selection
@@ -489,13 +404,9 @@ begin
                     -- the same logical address.
                     --------------------------------------------------------
 
-                    a_available :=
-                        a_used(a_bank) = '0' or
-                        a_requested(a_bank) = a_address;
+                    a_available := a_used(a_bank) = '0' or a_requested(a_bank) = a_address;
 
-                    b_available :=
-                        b_used(b_bank) = '0' or
-                        b_requested(b_bank) = b_address;
+                    b_available := b_used(b_bank) = '0' or b_requested(b_bank) = b_address;
 
                     --------------------------------------------------------
                     -- Accept operation only when both operands
@@ -531,29 +442,13 @@ begin
 
             if a_used(bank) = '1' then
 
-                a_addr_bus(
-                    (bank + 1) * A_BANK_ADDR_WIDTH - 1
-                    downto bank * A_BANK_ADDR_WIDTH
-                ) := std_logic_vector(
-                    to_unsigned(
-                        a_requested(bank) / NUM_BANKS,
-                        A_BANK_ADDR_WIDTH
-                    )
-                );
+                a_addr_bus((bank + 1) * A_BANK_ADDR_WIDTH - 1 downto bank * A_BANK_ADDR_WIDTH) := std_logic_vector(to_unsigned(a_requested(bank) / NUM_BANKS, A_BANK_ADDR_WIDTH));
 
             end if;
 
             if b_used(bank) = '1' then
 
-                b_addr_bus(
-                    (bank + 1) * B_BANK_ADDR_WIDTH - 1
-                    downto bank * B_BANK_ADDR_WIDTH
-                ) := std_logic_vector(
-                    to_unsigned(
-                        b_requested(bank) / NUM_BANKS,
-                        B_BANK_ADDR_WIDTH
-                    )
-                );
+                b_addr_bus((bank + 1) * B_BANK_ADDR_WIDTH - 1 downto bank * B_BANK_ADDR_WIDTH) := std_logic_vector(to_unsigned(b_requested(bank) / NUM_BANKS, B_BANK_ADDR_WIDTH));
 
             end if;
 
@@ -589,9 +484,7 @@ begin
 
         variable c_index : natural;
 
-        variable active_pes : std_logic_vector(
-            PARALLELISM - 1 downto 0
-        );
+        variable active_pes : std_logic_vector(PARALLELISM - 1 downto 0);
 
     begin
 
@@ -690,22 +583,15 @@ begin
 
                 when STORE_RESULT =>
 
-                    c_index :=
-                        batch_base_reg + store_pe_reg;
+                    c_index := batch_base_reg + store_pe_reg;
 
                     if c_index < C_DEPTH then
 
                         c_wr_en_o <= '1';
 
-                        c_wr_addr_o <= to_unsigned(
-                            c_index,
-                            C_ADDR_WIDTH
-                        );
+                        c_wr_addr_o <= to_unsigned(c_index, C_ADDR_WIDTH);
 
-                        c_wr_data_o <= compute_result_i(
-                            (store_pe_reg + 1) * ACC_WIDTH - 1
-                            downto store_pe_reg * ACC_WIDTH
-                        );
+                        c_wr_data_o <= compute_result_i((store_pe_reg + 1) * ACC_WIDTH - 1 downto store_pe_reg * ACC_WIDTH);
 
                     end if;
 
@@ -758,9 +644,7 @@ begin
                 ------------------------------------------------------------
                 -- Start edge detection
                 ------------------------------------------------------------
-
                 start_prev_reg <= start_i;
-
                 ------------------------------------------------------------
                 -- Execution cycle counter
                 ------------------------------------------------------------
@@ -768,10 +652,7 @@ begin
                 if state_reg /= IDLE and
                    state_reg /= FINISH
                 then
-
-                    cycle_count_reg <=
-                        cycle_count_reg + 1;
-
+                    cycle_count_reg <= cycle_count_reg + 1;
                 end if;
 
                 ------------------------------------------------------------
@@ -779,47 +660,30 @@ begin
                 ------------------------------------------------------------
 
                 case state_reg is
-
                     --------------------------------------------------------
                     -- Wait for a new start request
                     --------------------------------------------------------
 
                     when IDLE =>
-
                         if start_i = '1' and
                            start_prev_reg = '0'
                         then
-
-                            cycle_count_reg <=
-                                (others => '0');
-
+                            cycle_count_reg <= (others => '0');
                             batch_base_reg <= 0;
                             k_base_reg     <= 0;
                             store_pe_reg   <= 0;
-
                             pending_reg  <= NO_LANES;
                             selected_reg <= NO_LANES;
-
                             state_reg <= CLEAR_PES;
-
                         end if;
-
                     --------------------------------------------------------
                     -- Initialize a new batch of output elements
                     --------------------------------------------------------
-
                     when CLEAR_PES =>
-
                         k_base_reg   <= 0;
                         store_pe_reg <= 0;
-
-                        pending_reg <= make_pending_mask(
-                            batch_base_reg,
-                            0
-                        );
-
+                        pending_reg <= make_pending_mask(batch_base_reg,0);
                         selected_reg <= NO_LANES;
-
                         state_reg <= ISSUE_READ;
 
                     --------------------------------------------------------
@@ -837,10 +701,8 @@ begin
                         -- synthesis translate_on
 
                         selected_reg <= selected_next;
-
                         a_bank_map_reg <= a_bank_map_next;
                         b_bank_map_reg <= b_bank_map_next;
-
                         state_reg <= ACCUMULATE;
 
                     --------------------------------------------------------
@@ -848,48 +710,30 @@ begin
                     --------------------------------------------------------
 
                     when ACCUMULATE =>
-
-                        remaining_mask :=
-                            pending_reg and not selected_reg;
-
+                        remaining_mask := pending_reg and not selected_reg;
                         selected_reg <= NO_LANES;
 
                         if remaining_mask /= NO_LANES then
-
                             ------------------------------------------------
                             -- Bank conflicts left pending operations.
                             ------------------------------------------------
-
                             pending_reg <= remaining_mask;
-
                             state_reg <= ISSUE_READ;
 
                         elsif k_base_reg + MACS_PER_PE < N then
-
                             ------------------------------------------------
                             -- Advance to the next k group.
                             ------------------------------------------------
-
-                            k_base_reg <=
-                                k_base_reg + MACS_PER_PE;
-
-                            pending_reg <= make_pending_mask(
-                                batch_base_reg,
-                                k_base_reg + MACS_PER_PE
-                            );
-
+                            k_base_reg <= k_base_reg + MACS_PER_PE;
+                            pending_reg <= make_pending_mask(batch_base_reg, k_base_reg + MACS_PER_PE);
                             state_reg <= ISSUE_READ;
 
                         else
-
                             ------------------------------------------------
                             -- All dot products in the batch are complete.
                             ------------------------------------------------
-
                             pending_reg <= NO_LANES;
-
                             store_pe_reg <= 0;
-
                             state_reg <= STORE_RESULT;
 
                         end if;
@@ -900,54 +744,31 @@ begin
 
                     when STORE_RESULT =>
 
-                        if store_pe_reg + 1 < PARALLELISM and
-                           batch_base_reg + store_pe_reg + 1
-                           < C_DEPTH
-                        then
-
+                        if store_pe_reg + 1 < PARALLELISM and batch_base_reg + store_pe_reg + 1 < C_DEPTH then
                             ------------------------------------------------
                             -- Store the next PE in the current batch.
                             ------------------------------------------------
-
                             store_pe_reg <= store_pe_reg + 1;
 
-                        elsif batch_base_reg + PARALLELISM
-                              < C_DEPTH
-                        then
-
+                        elsif batch_base_reg + PARALLELISM < C_DEPTH then
                             ------------------------------------------------
                             -- Start the next output batch.
                             ------------------------------------------------
-
-                            batch_base_reg <=
-                                batch_base_reg + PARALLELISM;
-
+                            batch_base_reg <= batch_base_reg + PARALLELISM;
                             state_reg <= CLEAR_PES;
-
                         else
-
                             ------------------------------------------------
                             -- Last matrix C element has been written.
                             ------------------------------------------------
-
                             state_reg <= FINISH;
-
                         end if;
-
                     --------------------------------------------------------
                     -- Generate a one-cycle completion pulse
                     --------------------------------------------------------
-
                     when FINISH =>
-
                         state_reg <= IDLE;
-
                 end case;
-
             end if;
-
         end if;
-
     end process control_proc;
-
 end architecture rtl;

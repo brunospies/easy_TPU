@@ -1,0 +1,47 @@
++====================+===================+=============================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                         |
++====================+===================+=============================================================+
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[0].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[1].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[3].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[1].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[2].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[2].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[0].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[0].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[1].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[0].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[1].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[3].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[0].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[1].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[0].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[0].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[2].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[2].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[1].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[3].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[2].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[2].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[3].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[0].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[2].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[1].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[2].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[3].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[2].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[3].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[3].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[3].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[3].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[1].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[2].memory_inst/rd_data_reg_reg[5]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[0].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[0].memory_inst/rd_data_reg_reg[4]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[1].memory_inst/rd_data_reg_reg[2]/D |
+| sys_clk            | sys_clk           | memory_b_inst/gen_banks[1].memory_inst/rd_data_reg_reg[1]/D |
+| sys_clk            | sys_clk           | memory_a_inst/gen_banks[3].memory_inst/rd_data_reg_reg[7]/D |
+| sys_clk            | sys_clk           | controller_inst/b_bank_map_reg_reg[6][1]/D                  |
+| sys_clk            | sys_clk           | controller_inst/b_bank_map_reg_reg[5][0]/D                  |
+| sys_clk            | sys_clk           | controller_inst/b_bank_map_reg_reg[3][1]/D                  |
++--------------------+-------------------+-------------------------------------------------------------+
